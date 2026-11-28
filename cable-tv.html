@@ -22,8 +22,14 @@
       border: 1px solid #334155;
       border-radius: 16px;
     }
-    h1 { color: #c4b5fd; font-size: 25px; }
-    p { color: #cbd5e1; line-height: 1.5; }
+    h1 {
+      color: #c4b5fd;
+      font-size: 25px;
+    }
+    p {
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
     label {
       display: block;
       margin-top: 18px;
@@ -75,7 +81,10 @@
 <body>
 <main>
   <h1>Cable TV Subscription</h1>
-  <p>Choose your provider, load packages and validate your decoder account before testing.</p>
+  <p>
+    Choose your provider, load packages and validate your decoder
+    account before testing a sandbox purchase.
+  </p>
   <label for="provider">Cable TV Provider</label>
   <select id="provider">
     <option value="dstv">DStv</option>
@@ -93,14 +102,23 @@
     pattern="[0-9]{5,20}"
     placeholder="Enter decoder number"
   >
-  <button id="loadPackages" type="button">Load Packages</button>
+  <button id="loadPackages" type="button">
+    Load Packages
+  </button>
   <label for="package">Choose Package</label>
   <select id="package" disabled>
     <option value="">Load packages first</option>
   </select>
   <label for="amount">Package Price (Sandbox)</label>
-  <input id="amount" type="text" readonly placeholder="Select a package">
-  <button id="validate" type="button">Validate Account</button>
+  <input
+    id="amount"
+    type="text"
+    readonly
+    placeholder="Select a package"
+  >
+  <button id="validate" type="button">
+    Validate Account
+  </button>
   <button id="purchase" type="button" disabled>
     Test Cable Purchase (Sandbox)
   </button>
@@ -111,9 +129,8 @@
     Account validation result will appear here.
   </div>
   <p class="note">
-    SANDBOX TEST ONLY. The test purchase does not debit a PayHub
-    customer wallet or create a PayHub order. Do not use real
-    customer payments for this test.
+    SANDBOX TEST ONLY. This test does not debit a PayHub customer
+    wallet or create a PayHub order. Do not use real customer payments.
   </p>
   <p><a href="dashboard.html">Back to Dashboard</a></p>
 </main>
@@ -137,13 +154,27 @@
   let validatedCustomerName = "";
   let validatedSmartcard = "";
   let validatedProvider = "";
-  function resetValidation() {
+  let validationInProgress = false;
+  let purchaseInProgress = false;
+  function hasMatchingValidation() {
+    return Boolean(validatedCustomerName) &&
+      smartcard.value.trim() === validatedSmartcard &&
+      provider.value === validatedProvider;
+  }
+  function resetValidation(message =
+    "Validate the decoder account before testing a purchase.") {
     validatedCustomerName = "";
     validatedSmartcard = "";
     validatedProvider = "";
     purchaseButton.disabled = true;
-    result.textContent =
-      "Validate the decoder account before testing a purchase.";
+    result.textContent = message;
+  }
+  function updatePurchaseButton() {
+    purchaseButton.disabled =
+      !hasMatchingValidation() ||
+      !packageSelect.value ||
+      validationInProgress ||
+      purchaseInProgress;
   }
   function resetPackages() {
     packageSelect.innerHTML =
@@ -152,23 +183,44 @@
     amount.value = "";
     resetValidation();
   }
-  provider.addEventListener("change", resetPackages);
-  smartcard.addEventListener("input", resetValidation);
+  provider.addEventListener("change", () => {
+    resetPackages();
+  });
+  smartcard.addEventListener("input", () => {
+    resetValidation(
+      "Decoder number changed. Validate the new number before testing a purchase."
+    );
+  });
+  // FIX: Changing the package no longer clears a successful
+  // validation for the same provider and decoder number.
   packageSelect.addEventListener("change", () => {
     const selected = packageSelect.selectedOptions[0];
     amount.value = selected?.dataset.price
       ? `₦${selected.dataset.price}`
       : "";
-    resetValidation();
+    if (hasMatchingValidation()) {
+      result.textContent =
+        "Decoder validation is still valid for this provider " +
+        "and number. You can continue with the sandbox purchase test.";
+    } else {
+      result.textContent =
+        "Validate the decoder account before testing a purchase.";
+    }
+    updatePurchaseButton();
   });
   loadButton.addEventListener("click", async () => {
     loadButton.disabled = true;
-    status.textContent = "Loading packages from Paybeta Sandbox...";
+    status.textContent =
+      "Loading packages from Paybeta Sandbox...";
     resetPackages();
     try {
       const { data, error } = await db.functions.invoke(
         "paybeta-cable-bouquet-sandbox-check",
-        { body: { service: provider.value } }
+        {
+          body: {
+            service: provider.value
+          }
+        }
       );
       if (error) throw error;
       if (
@@ -176,30 +228,45 @@
         data.paybeta_status !== "successful" ||
         !Array.isArray(data.packages)
       ) {
-        throw new Error(data?.message || "Could not load packages.");
+        throw new Error(
+          data?.message || "Could not load packages."
+        );
       }
       packageSelect.innerHTML =
         '<option value="">Choose a package</option>';
       data.packages.forEach(item => {
-        if (!item.code || !item.description) return;
+        if (
+          item.code == null ||
+          !item.description ||
+          item.price == null
+        ) {
+          return;
+        }
         const option = document.createElement("option");
         option.value = String(item.code);
         option.textContent =
-          `${item.description} — ₦${item.price ?? "N/A"}`;
-        option.dataset.price = String(item.price ?? "");
+          `${item.description} — ₦${item.price}`;
+        option.dataset.price = String(item.price);
         packageSelect.appendChild(option);
       });
-      packageSelect.disabled = packageSelect.options.length <= 1;
+      packageSelect.disabled =
+        packageSelect.options.length <= 1;
       status.textContent =
         `Loaded ${packageSelect.options.length - 1} packages from Sandbox. ` +
         "No purchase has been made.";
+      if (packageSelect.disabled) {
+        status.textContent +=
+          " No usable packages were returned.";
+      }
     } catch (error) {
       packageSelect.innerHTML =
         '<option value="">Could not load packages</option>';
+      packageSelect.disabled = true;
       status.textContent =
         `Package error: ${error.message || "Please try again."}`;
     } finally {
       loadButton.disabled = false;
+      updatePurchaseButton();
     }
   });
   validateButton.addEventListener("click", async () => {
@@ -211,11 +278,15 @@
       return;
     }
     if (!packageSelect.value) {
-      result.textContent = "Load and choose a package first.";
+      result.textContent =
+        "Load packages and choose a package first.";
       return;
     }
+    validationInProgress = true;
+    updatePurchaseButton();
     validateButton.disabled = true;
-    result.textContent = "Validating account with Paybeta Sandbox...";
+    result.textContent =
+      "Validating account with Paybeta Sandbox...";
     try {
       const { data, error } = await db.functions.invoke(
         "paybeta-cable-validate-sandbox-check",
@@ -228,7 +299,9 @@
       );
       if (error) throw error;
       if (!data) {
-        throw new Error("No response from the validation function.");
+        throw new Error(
+          "No response from the validation function."
+        );
       }
       if (
         data.paybeta_status === "successful" &&
@@ -243,49 +316,45 @@
           `Provider: ${provider.value.toUpperCase()}\n` +
           `Decoder number: ${number}\n` +
           `Customer name: ${validatedCustomerName || "Not returned"}\n\n` +
-          "This confirms the validation response only. " +
-          "No subscription has been purchased.";
-        // A name must be returned by the validation API before
-        // enabling the purchase test.
-        if (validatedCustomerName) {
-          purchaseButton.disabled = false;
-        } else {
-          result.textContent +=
-            "\nThe purchase test remains disabled because " +
-            "the provider did not return a customer name.";
+          "Validation only. No subscription has been purchased.";
+        if (!validatedCustomerName) {
+          resetValidation(
+            "Validation succeeded, but Paybeta did not return a customer name. " +
+            "The purchase test remains disabled."
+          );
         }
       } else {
-        result.textContent =
+        resetValidation(
           "Validation was not confirmed.\n" +
           `${data.message || "Check the provider and decoder number."}\n` +
-          "No purchase was made.";
+          "No purchase was made."
+        );
       }
     } catch (error) {
-      result.textContent =
+      resetValidation(
         `Validation request failed: ${error.message || "Please try again."}\n` +
-        "No purchase was made.";
+        "No purchase was made."
+      );
     } finally {
+      validationInProgress = false;
       validateButton.disabled = false;
+      updatePurchaseButton();
     }
   });
   purchaseButton.addEventListener("click", async () => {
     const number = smartcard.value.trim();
     const selected = packageSelect.selectedOptions[0];
-    if (
-      !validatedCustomerName ||
-      number !== validatedSmartcard ||
-      provider.value !== validatedProvider
-    ) {
-      resetValidation();
-      result.textContent =
-        "Please validate this provider and decoder number again.";
+    if (!hasMatchingValidation()) {
+      resetValidation(
+        "Please validate this provider and decoder number again."
+      );
       return;
     }
     if (!packageSelect.value || !selected) {
       result.textContent = "Choose a package first.";
+      updatePurchaseButton();
       return;
     }
-    // Parse the displayed package price.
     const rawPrice = selected.dataset.price;
     const price = Number(String(rawPrice).replace(/,/g, ""));
     if (
@@ -294,9 +363,9 @@
       price > 5000
     ) {
       result.textContent =
-        "For this test, choose a package with a whole-naira " +
-        "price between ₦1 and ₦5,000. Check the provider's " +
-        "sandbox package prices if none qualify.";
+        "Choose a package with a whole-naira price between ₦1 and ₦5,000. " +
+        "If none qualify, check the sandbox package prices.";
+      updatePurchaseButton();
       return;
     }
     const confirmed = window.confirm(
@@ -304,10 +373,11 @@
       `Provider: ${provider.value.toUpperCase()}\n` +
       `Package: ${selected.textContent}\n` +
       `Amount: ₦${price.toLocaleString("en-NG")}\n\n` +
-      "Send this test purchase request to Paybeta Sandbox? " +
-      "This does not change the PayHub customer wallet or orders."
+      "Send this test request to Paybeta Sandbox? " +
+      "This does not change PayHub customer wallets or orders."
     );
     if (!confirmed) return;
+    purchaseInProgress = true;
     purchaseButton.disabled = true;
     validateButton.disabled = true;
     loadButton.disabled = true;
@@ -331,7 +401,9 @@
       );
       if (error) throw error;
       if (!data) {
-        throw new Error("No response from the sandbox function.");
+        throw new Error(
+          "No response from the sandbox purchase function."
+        );
       }
       const successful =
         data.paybeta_status === "successful" &&
@@ -347,20 +419,21 @@
               "This is not a live subscription. No PayHub wallet " +
               "or order was changed."
             : "Purchase was not confirmed. Do not treat this as " +
-              "a successful subscription. Check the response and " +
-              "Supabase function logs. No PayHub wallet or order " +
-              "was changed."
+              "a successful subscription. Check the function response " +
+              "and Supabase logs. No PayHub wallet or order was changed."
         );
     } catch (error) {
       result.textContent =
         `Sandbox purchase request failed: ${error.message || "Please try again."}\n` +
-        "Check your Supabase function logs. No PayHub customer " +
-        "wallet or order was changed.";
+        "Check the Supabase function logs. No PayHub wallet or order was changed.";
     } finally {
+      purchaseInProgress = false;
       validateButton.disabled = false;
       loadButton.disabled = false;
-      // Require validation again before another purchase attempt.
-      resetValidation();
+      // Require fresh validation before another purchase attempt.
+      resetValidation(
+        "Test attempt finished. Validate the decoder account again before another purchase test."
+      );
     }
   });
 </script>
