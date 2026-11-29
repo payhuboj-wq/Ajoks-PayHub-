@@ -216,6 +216,7 @@
       font-size: 12px;
       line-height: 1.65;
       overflow-wrap: anywhere;
+      white-space: pre-line;
     }
 
     .status.show { display: block; }
@@ -285,7 +286,7 @@
     <section class="card">
       <h2 class="card-title">Electricity details</h2>
       <p class="card-subtitle">
-        Your available electricity providers are loaded automatically.
+        Electricity providers are loaded automatically.
       </p>
 
       <form id="electricityForm">
@@ -339,7 +340,8 @@
                  placeholder="e.g. 2000"
                  required>
           <div class="amount-note">
-            For this sandbox test only. This page will not charge you.
+            Sandbox testing only. Entering an amount here does not
+            charge you or initiate a purchase.
           </div>
         </div>
 
@@ -354,9 +356,9 @@
 
     <section class="notice">
       <strong>Sandbox test only</strong><br>
-      This page tests provider loading and meter validation. It does
+      This page loads providers and tests meter validation. It does
       not make a real payment, debit a wallet, complete an order, or
-      issue an electricity token. Real purchases require a separate,
+      issue an electricity token. A real purchase requires a separate,
       verified server-side purchase flow.
     </section>
 
@@ -426,7 +428,9 @@
 
       async function getSession() {
         const { data, error } = await client.auth.getSession();
+
         if (error) throw error;
+
         return data?.session || null;
       }
 
@@ -443,15 +447,22 @@
           value.forEach(item =>
             collectProviderArrays(item, output, depth + 1)
           );
+
           return;
         }
 
         if (typeof value !== "object") return;
 
         const keys = [
-          "providers", "discos", "electricityProviders",
-          "electricity_providers", "services", "data",
-          "result", "response", "payload"
+          "providers",
+          "discos",
+          "electricityProviders",
+          "electricity_providers",
+          "services",
+          "data",
+          "result",
+          "response",
+          "payload"
         ];
 
         for (const key of keys) {
@@ -504,9 +515,10 @@
             if (!name || !slug || inactive) continue;
 
             const key = (slug + "|" + name).toLowerCase();
-            if (seen.has(key)) continue;
-            seen.add(key);
 
+            if (seen.has(key)) continue;
+
+            seen.add(key);
             normalized.push({ name, slug });
           }
         }
@@ -520,11 +532,14 @@
         loadingProviders = true;
         providersLoaded = false;
         providerSelect.disabled = true;
+
         providerSelect.replaceChildren(
           new Option("Loading providers...", "")
         );
+
         providerStatus.textContent =
           "Loading the provider list automatically...";
+
         clearResult();
 
         try {
@@ -534,8 +549,10 @@
             providerSelect.replaceChildren(
               new Option("Sign in to load providers", "")
             );
+
             providerStatus.textContent =
               "Please sign in, then reopen this page.";
+
             throw new Error(
               "You are not signed in. Sign in to PayHub first."
             );
@@ -547,7 +564,8 @@
           );
 
           if (error) {
-            let message = error.message || "Provider request failed.";
+            let message =
+              error.message || "Provider request failed.";
 
             try {
               if (error.context?.json) {
@@ -560,7 +578,9 @@
           }
 
           if (!data || typeof data !== "object") {
-            throw new Error("The provider function returned no data.");
+            throw new Error(
+              "The provider function returned no data."
+            );
           }
 
           if (
@@ -568,7 +588,10 @@
             data.status === "failed"
           ) {
             throw new Error(
-              getMessage(data, "The provider service reported a failure.")
+              getMessage(
+                data,
+                "The provider service reported a failure."
+              )
             );
           }
 
@@ -578,39 +601,50 @@
             providerSelect.replaceChildren(
               new Option("No providers returned", "")
             );
+
             providerStatus.textContent =
               "The response did not contain recognizable provider names.";
+
             throw new Error(
-              "No usable providers were found. The Supabase function response needs checking."
+              "No usable providers were found. Check the Supabase function response."
             );
           }
 
-          providers.sort((a, b) => a.name.localeCompare(b.name));
+          providers.sort((a, b) =>
+            a.name.localeCompare(b.name)
+          );
 
           providerSelect.replaceChildren(
             new Option("Select your provider", "")
           );
 
           providers.forEach(provider => {
-            const option = new Option(provider.name, provider.slug);
+            const option = new Option(
+              provider.name,
+              provider.slug
+            );
+
             option.dataset.providerName = provider.name;
             providerSelect.add(option);
           });
 
-          // Select the first provider returned by the normalized list.
           providerSelect.selectedIndex = 1;
           providersLoaded = true;
           providerSelect.disabled = false;
 
           providerStatus.textContent =
-            providers.length + " provider(s) loaded. The first is selected automatically.";
+            providers.length +
+            " provider(s) loaded. Confirm the selected provider matches your meter.";
 
           showResult(
-            "Provider list loaded. Confirm the selected provider matches your meter before validating.",
+            "Provider list loaded successfully. Confirm the provider before validating your meter.",
             "success"
           );
 
-          console.log("Electricity provider response:", data);
+          console.log(
+            "Electricity provider response:",
+            data
+          );
 
         } catch (error) {
           console.error("Provider loading error:", error);
@@ -619,6 +653,7 @@
             providerSelect.replaceChildren(
               new Option("Provider unavailable", "")
             );
+
             providerStatus.textContent =
               "Automatic loading failed. Check the provider function response.";
           }
@@ -643,9 +678,10 @@
 
         if (!providersLoaded || !providerSelect.value) {
           showResult(
-            "The provider list is not ready. Please reopen the page after checking the provider service.",
+            "The provider list is not ready. Check the provider service and reopen this page.",
             "error"
           );
+
           return;
         }
 
@@ -665,14 +701,20 @@
             "Enter a meter number containing 5–30 letters, numbers, or hyphens.",
             "error"
           );
+
           return;
         }
 
-        if (!Number.isFinite(amount) || amount < 1 || amount > 1000000) {
+        if (
+          !Number.isFinite(amount) ||
+          amount < 1 ||
+          amount > 1000000
+        ) {
           showResult(
             "Enter an amount between ₦1 and ₦1,000,000.",
             "error"
           );
+
           return;
         }
 
@@ -688,14 +730,19 @@
           const session = await getSession();
 
           if (!session) {
-            throw new Error("Your session expired. Sign in again.");
+            throw new Error(
+              "Your session expired. Sign in again."
+            );
           }
 
           const option =
-            providerSelect.options[providerSelect.selectedIndex];
+            providerSelect.options[
+              providerSelect.selectedIndex
+            ];
 
           const providerName =
-            option.dataset.providerName || option.textContent;
+            option.dataset.providerName ||
+            option.textContent;
 
           const { data, error } = await client.functions.invoke(
             VALIDATE_FUNCTION,
@@ -709,7 +756,8 @@
           );
 
           if (error) {
-            let message = error.message || "Validation request failed.";
+            let message =
+              error.message || "Validation request failed.";
 
             try {
               if (error.context?.json) {
@@ -722,10 +770,15 @@
           }
 
           if (!data || typeof data !== "object") {
-            throw new Error("The validation function returned no usable response.");
+            throw new Error(
+              "The validation function returned no usable response."
+            );
           }
 
-          console.log("Electricity validation response:", data);
+          console.log(
+            "Electricity validation response:",
+            data
+          );
 
           const successful =
             data.paybeta_status === "successful" ||
@@ -739,24 +792,62 @@
             data.success === false;
 
           if (successful && !failed) {
-            showResult(
-              "Sandbox validation reported success for " + providerName +
-              ". " +
-              getMessage(data, "Check any returned customer details.") +
-              " No payment was made and no token was issued.",
-              "success"
+            const details = [
+              ["Provider", providerName],
+              ["Customer name", data.customerName],
+              ["Customer address", data.customerAddress],
+              ["Meter number", data.meterNumber],
+              ["Meter type", data.meterType],
+              [
+                "Minimum vend amount",
+                data.minimumVendAmount != null &&
+                Number.isFinite(Number(data.minimumVendAmount))
+                  ? "₦" + Number(
+                      data.minimumVendAmount
+                    ).toLocaleString("en-NG")
+                  : null
+              ]
+            ];
+
+            const lines = details
+              .filter(([label, value]) =>
+                value !== undefined &&
+                value !== null &&
+                String(value).trim() !== ""
+              )
+              .map(([label, value]) =>
+                label + ": " + value
+              );
+
+            lines.push(
+              "Paybeta status: " +
+              (data.paybeta_status ||
+               data.status ||
+               data.result?.status ||
+               "Successful response"),
+              "",
+              "Sandbox validation only. No payment was made and no electricity token was issued."
             );
+
+            showResult(lines.join("\n"), "success");
+
           } else {
             showResult(
-              "Meter validation was not confirmed. " +
-              getMessage(data, "Check the validation function response.") +
-              " No payment was made.",
+              "Meter validation was not confirmed.\n" +
+              getMessage(
+                data,
+                "Check the validation function response."
+              ) +
+              "\nNo payment was made.",
               "error"
             );
           }
 
         } catch (error) {
-          console.error("Meter validation error:", error);
+          console.error(
+            "Meter validation error:",
+            error
+          );
 
           showResult(
             "Validation failed: " +
@@ -767,11 +858,12 @@
 
         } finally {
           validateButton.disabled = false;
-          validateButton.textContent = "Validate Meter (Sandbox)";
+          validateButton.textContent =
+            "Validate Meter (Sandbox)";
         }
       });
 
-      // Automatically load providers when the page opens.
+      // Load electricity providers automatically when the page opens.
       loadProviders();
     })();
   </script>
