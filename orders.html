@@ -4,18 +4,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080f1d">
+  <meta name="theme-color" content="#100d17">
   <title>My Orders | Ajoks PayHub</title>
 
   <style>
     * { box-sizing: border-box; }
 
+    :root {
+      --bg: #100d17;
+      --panel: #1b1624;
+      --purple: #8b5cf6;
+      --silver: #c8c6d0;
+      --muted: #a7a0b4;
+      --border: #40344f;
+    }
+
     body {
       margin: 0;
       padding-bottom: 100px;
-      background: #080f1d;
-      color: #f3f6fc;
+      background: var(--bg);
+      color: #f7f5fb;
       font-family: Arial, sans-serif;
+    }
+
+    a {
+      color: #d4baff;
+      text-decoration: none;
     }
 
     .page {
@@ -24,82 +38,134 @@
       padding: 24px 17px;
     }
 
-    a { color: #a8c5ff; text-decoration: none; }
-
-    h1 { margin-top: 28px; }
-
-    .muted { color: #94a5bd; line-height: 1.6; }
-
-    .summary {
-      background: linear-gradient(135deg, #55358b, #241731);
-      border: 1px solid #7551a6;
-      border-radius: 20px;
-      padding: 24px;
-      margin: 25px 0;
+    .back {
+      display: inline-block;
+      margin-bottom: 18px;
     }
 
-    .summary p { margin: 0 0 10px; color: #e1d5f6; }
-    .summary h2 { font-size: 32px; margin: 0; }
+    h1 { margin: 8px 0; }
+
+    .muted {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .summary {
+      background: linear-gradient(135deg, #43266a, #21172d);
+      border: 1px solid #70509a;
+      border-radius: 18px;
+      padding: 23px;
+      margin: 24px 0;
+    }
+
+    .summary p {
+      margin: 0 0 10px;
+      color: var(--silver);
+    }
+
+    .summary h2 {
+      margin: 0;
+      font-size: 34px;
+    }
 
     .panel {
-      background: #0e192a;
-      border: 1px solid #342b42;
-      border-radius: 20px;
-      padding: 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 17px;
     }
 
     .filters {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    select, input {
-      min-width: 0;
+    input, select {
       width: 100%;
-      padding: 12px;
-      border-radius: 9px;
-      border: 1px solid #342b42;
-      background: #080f1d;
+      min-width: 0;
+      padding: 13px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #100d17;
       color: white;
       font-size: 14px;
     }
 
-    .empty { text-align: center; padding: 30px 8px; }
-    .empty-icon { font-size: 44px; }
+    .empty {
+      padding: 25px 6px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      font-size: 42px;
+      color: #c4a5ff;
+    }
+
     .empty h2 { font-size: 20px; }
 
     .button {
       display: block;
-      text-align: center;
-      background: #7551a6;
-      color: white;
+      width: 100%;
+      margin-top: 18px;
       padding: 14px;
-      margin-top: 20px;
-      border-radius: 12px;
+      border-radius: 11px;
+      background: var(--purple);
+      color: white;
+      text-align: center;
       font-weight: bold;
     }
 
+    .order-card {
+      margin-bottom: 12px;
+      padding: 16px;
+      background: #130f1b;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .order-card h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+
+    .order-card p {
+      margin: 8px 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--silver);
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: #e0caff !important;
+      font-weight: bold;
+    }
+
+    .error { color: #ffb4b4; }
+
     .bottom-nav {
       position: fixed;
+      z-index: 10;
+      right: 0;
       bottom: 0;
       left: 0;
-      right: 0;
-      z-index: 20;
       display: flex;
       justify-content: space-around;
-      align-items: center;
-      background: #111016;
-      border-top: 1px solid #342b42;
-      padding: 10px 4px;
-      padding-bottom: max(10px, env(safe-area-inset-bottom));
+      padding: 10px 4px max(10px, env(safe-area-inset-bottom));
+      background: #17131e;
+      border-top: 1px solid var(--border);
     }
 
     .nav-item {
       flex: 1;
-      min-width: 0;
       text-align: center;
-      color: #c5c5d0;
+      color: var(--silver);
       font-size: 11px;
       padding: 5px 2px;
     }
@@ -110,36 +176,38 @@
       margin-bottom: 5px;
     }
 
-    .nav-item.active { color: #d4c0ff; }
+    .nav-item.active { color: #c4a5ff; }
 
-    @media (max-width: 360px) {
-      .filters { flex-direction: column; }
+    @media (max-width: 380px) {
+      .filters { grid-template-columns: 1fr; }
+      .page { padding-right: 12px; padding-left: 12px; }
     }
   </style>
 </head>
 
 <body>
   <main class="page">
-    <a href="dashboard.html">← Back to Dashboard</a>
+    <a class="back" href="dashboard.html">← Back to Dashboard</a>
 
     <h1>My Orders</h1>
     <p class="muted">
-      Track your service orders and check their status.
+      View your service orders and check their latest status.
     </p>
 
     <section class="summary">
-      <p>Total orders displayed</p>
-      <h2 id="orderCount">0</h2>
+      <p>Orders displayed</p>
+      <h2 id="orderCount">—</h2>
     </section>
 
     <section class="panel">
       <div class="filters">
-        <select id="statusFilter" aria-label="Filter orders by status">
+        <select id="statusFilter" aria-label="Filter by status">
           <option value="all">All statuses</option>
           <option value="pending">Pending</option>
           <option value="processing">Processing</option>
           <option value="completed">Completed</option>
           <option value="failed">Failed</option>
+          <option value="cancelled">Cancelled</option>
         </select>
 
         <input id="search" type="search"
@@ -147,15 +215,15 @@
           aria-label="Search order ID">
       </div>
 
-      <div class="empty">
+      <div id="message" class="empty" aria-live="polite">
         <div class="empty-icon">▤</div>
-        <h2 id="emptyTitle">No Orders Yet</h2>
-        <p class="muted" id="emptyText">
-          Your service orders will appear here after the order system
-          is connected to your account.
+        <h2 id="messageTitle">Loading orders…</h2>
+        <p id="messageText" class="muted">
+          Checking your account.
         </p>
-        <a class="button" href="dashboard.html">Explore Services</a>
       </div>
+
+      <div id="orderList" hidden></div>
     </section>
   </main>
 
@@ -166,7 +234,8 @@
     <a class="nav-item" href="fund-wallet.html">
       <span>＋</span>Fund
     </a>
-    <a class="nav-item active" href="orders.html" aria-current="page">
+    <a class="nav-item active" href="orders.html"
+       aria-current="page">
       <span>▣</span>Orders
     </a>
     <a class="nav-item" href="profile.html">
@@ -174,44 +243,215 @@
     </a>
   </nav>
 
-  <script>
-    // Real customer orders will be loaded from the backend later.
-    const orders = [];
+  <script type="module">
+    import { createClient } from
+      "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL =
+      "https://rsrpxgmpcypyybzdidbj.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_5RNJKNpdSEVibrtyrTwK0A_k3Zfid3O";
+
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const countEl = document.getElementById("orderCount");
+    const filterEl = document.getElementById("statusFilter");
+    const searchEl = document.getElementById("search");
+    const messageEl = document.getElementById("message");
+    const messageTitle = document.getElementById("messageTitle");
+    const messageText = document.getElementById("messageText");
+    const listEl = document.getElementById("orderList");
+
+    let orders = [];
+
+    function showMessage(title, text, isError = false) {
+      messageEl.hidden = false;
+      listEl.hidden = true;
+      listEl.replaceChildren();
+      messageTitle.textContent = title;
+      messageText.textContent = text;
+      messageText.classList.toggle("error", isError);
+    }
+
+    function valueOf(order, keys, fallback = "") {
+      for (const key of keys) {
+        if (order[key] !== undefined && order[key] !== null) {
+          return order[key];
+        }
+      }
+      return fallback;
+    }
+
+    function money(value) {
+      const amount = Number(value);
+
+      if (value === null || value === undefined ||
+          value === "" || !Number.isFinite(amount)) {
+        return "Not available";
+      }
+
+      return amount.toLocaleString("en-NG", {
+        style: "currency",
+        currency: "NGN"
+      });
+    }
+
+    function displayDate(value) {
+      if (!value) return "Not available";
+
+      const date = new Date(value);
+
+      return Number.isNaN(date.getTime())
+        ? "Not available"
+        : date.toLocaleString("en-NG");
+    }
+
+    function normalizeStatus(value) {
+      return String(value || "pending").toLowerCase().trim();
+    }
 
     function renderOrders() {
-      const status = document.getElementById("statusFilter").value;
-      const search = document.getElementById("search")
-        .value.trim().toLowerCase();
+      const status = filterEl.value;
+      const search = searchEl.value.trim().toLowerCase();
 
       const filtered = orders.filter(order => {
-        const statusMatches =
-          status === "all" || order.status === status;
+        const id = String(valueOf(order, ["id", "order_id"]));
+        const orderStatus = normalizeStatus(order.status);
 
-        const searchMatches =
-          (order.id || "").toLowerCase().includes(search);
+        const statusMatches =
+          status === "all" || orderStatus === status;
+
+        const searchMatches = id.toLowerCase().includes(search);
 
         return statusMatches && searchMatches;
       });
 
-      document.getElementById("orderCount").textContent =
-        filtered.length;
+      countEl.textContent = String(filtered.length);
+      listEl.replaceChildren();
 
-      document.getElementById("emptyTitle").textContent =
-        filtered.length ? "Orders Found" : "No Orders Yet";
+      if (!filtered.length) {
+        showMessage(
+          orders.length ? "No Matching Orders" : "No Orders Yet",
+          orders.length
+            ? "Try another search or status filter."
+            : "Your saved orders will appear here when available."
+        );
+        return;
+      }
 
-      document.getElementById("emptyText").textContent =
-        filtered.length
-          ? "Your matching orders are available."
-          : "No matching orders are available yet. Connect the secure backend to display real customer orders.";
+      messageEl.hidden = true;
+      listEl.hidden = false;
+
+      filtered.forEach(order => {
+        const card = document.createElement("article");
+        card.className = "order-card";
+
+        const id = valueOf(order, ["id", "order_id"], "Unavailable");
+        const service = valueOf(
+          order,
+          ["service_name", "service_type", "order_type", "service"],
+          "Service order"
+        );
+        const amount = valueOf(
+          order,
+          ["amount", "total_amount", "price", "selling_price"],
+          null
+        );
+        const statusValue = normalizeStatus(order.status);
+        const created = valueOf(
+          order,
+          ["created_at", "createdAt", "date"],
+          null
+        );
+
+        const heading = document.createElement("h3");
+        heading.textContent = String(service)
+          .replaceAll("_", " ")
+          .replace(/\b\w/g, char => char.toUpperCase());
+
+        const idLine = document.createElement("p");
+        idLine.textContent = "Order ID: " + String(id);
+
+        const amountLine = document.createElement("p");
+        amountLine.textContent = "Amount: " + money(amount);
+
+        const statusLine = document.createElement("p");
+        statusLine.className = "status";
+        statusLine.textContent =
+          "Status: " + statusValue.toUpperCase();
+
+        const dateLine = document.createElement("p");
+        dateLine.textContent = "Created: " + displayDate(created);
+
+        card.append(
+          heading,
+          idLine,
+          amountLine,
+          statusLine,
+          dateLine
+        );
+
+        listEl.appendChild(card);
+      });
     }
 
-    document.getElementById("statusFilter")
-      .addEventListener("change", renderOrders);
+    async function loadOrders() {
+      showMessage(
+        "Loading orders…",
+        "Checking your account for saved orders."
+      );
 
-    document.getElementById("search")
-      .addEventListener("input", renderOrders);
+      try {
+        const { data: authData, error: authError } =
+          await supabase.auth.getUser();
 
-    renderOrders();
+        if (authError) throw authError;
+
+        const user = authData?.user;
+
+        if (!user) {
+          countEl.textContent = "0";
+          showMessage(
+            "Sign In Required",
+            "Please sign in first, then return to your Orders page."
+          );
+          return;
+        }
+
+        // Filter to the signed-in customer.
+        // Supabase Row Level Security must also protect this table.
+        const { data, error } = await supabase
+          .from("orders")
+          .select("*")
+          .eq("user_id", user.id)
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        orders = Array.isArray(data) ? data : [];
+        renderOrders();
+
+      } catch (error) {
+        console.error("Orders page error:", error);
+
+        countEl.textContent = "—";
+
+        showMessage(
+          "Could Not Load Orders",
+          "Check your connection and refresh. If the problem continues, the orders table columns or Supabase access policies may need checking.",
+          true
+        );
+      }
+    }
+
+    filterEl.addEventListener("change", renderOrders);
+    searchEl.addEventListener("input", renderOrders);
+
+    loadOrders();
   </script>
 </body>
 </html>
