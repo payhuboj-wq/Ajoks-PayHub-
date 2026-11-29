@@ -1,676 +1,1064 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090f">
+  <meta name="theme-color" content="#0b0912">
+  <meta name="description" content="Choose a mobile data bundle on Ajoks PayHub.">
   <title>Buy Data | Ajoks PayHub</title>
-
   <style>
+    :root {
+      --bg: #0b0912;
+      --surface: #14111e;
+      --surface-2: #1b1628;
+      --purple: #b994ff;
+      --purple-light: #d7c2ff;
+      --silver: #c7c4d2;
+      --muted: #9993aa;
+      --border: #302640;
+      --success: #8fe0b2;
+      --danger: #ff9eaa;
+    }
     * {
       box-sizing: border-box;
     }
-
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       margin: 0;
-      padding: 20px 15px 40px;
-      background: #09090f;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -15%, #33214e 0, transparent 50%),
+        var(--bg);
       color: #fff;
-      font-family: Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-
-    main {
-      max-width: 540px;
-      margin: auto;
+    button, input, select {
+      font: inherit;
     }
-
     a {
-      color: #c9a8ff;
+      color: inherit;
       text-decoration: none;
     }
-
-    h1 {
-      margin: 28px 0 8px;
-      font-size: 29px;
+    .page {
+      width: min(100% - 32px, 620px);
+      margin: auto;
+      padding: 18px 0 42px;
     }
-
-    p {
-      color: #b7b1c5;
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0 23px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #8e6bc4;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #8b5bd2, #35204e);
+      color: white;
+      font-size: 20px;
+      box-shadow: 0 5px 22px #9a6ae529;
+    }
+    .brand-name {
+      font-size: 16px;
+    }
+    .brand-subtitle {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--silver);
+      font-size: 12px;
+      transition: background .2s;
+    }
+    .back-link:hover {
+      background: var(--surface-2);
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 24px 22px;
+      border: 1px solid #4a3567;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 100% 0%, #7950a342, transparent 42%),
+        linear-gradient(135deg, #21162f, #12101b 75%);
+    }
+    .hero::after {
+      content: "5G";
+      position: absolute;
+      right: 17px;
+      bottom: -27px;
+      color: #ffffff08;
+      font-size: 112px;
+      font-weight: 900;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--purple-light);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px #8fe0b266;
+    }
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(29px, 7vw, 39px);
+      line-height: 1.1;
+      letter-spacing: -1.2px;
+    }
+    .hero p {
+      max-width: 390px;
+      margin: 0;
+      color: #bcb5ca;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 17px 0 22px;
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 8px;
+      border: 1px solid #272132;
+      border-radius: 13px;
+      background: #12101a;
+    }
+    .step-number {
+      display: grid;
+      place-items: center;
+      flex: 0 0 25px;
+      height: 25px;
+      border-radius: 8px;
+      background: #292039;
+      color: var(--purple-light);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .step-text {
+      color: #d8d2e2;
+      font-size: 11px;
+      font-weight: 650;
+      line-height: 1.35;
+    }
+    .checkout-card {
+      padding: 21px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: linear-gradient(180deg, #17131f, #100e17);
+      box-shadow: 0 18px 55px #00000022;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 6px;
+      font-size: 17px;
+      letter-spacing: -.2px;
+    }
+    .section-icon {
+      display: grid;
+      place-items: center;
+      width: 35px;
+      height: 35px;
+      border: 1px solid #49355e;
+      border-radius: 11px;
+      background: #251a34;
+      font-size: 17px;
+    }
+    .section-subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 12px;
       line-height: 1.6;
     }
-
-    .card {
-      margin-top: 20px;
-      padding: 20px;
-      border: 1px solid #35284a;
-      border-radius: 18px;
-      background: #15131d;
-    }
-
-    label.field-label {
+    .field-label {
       display: block;
-      margin: 18px 0 8px;
-      font-size: 14px;
-      font-weight: bold;
+      margin: 20px 0 9px;
+      color: #e8e3ef;
+      font-size: 13px;
+      font-weight: 750;
     }
-
+    .network-select-wrap {
+      position: relative;
+    }
     select,
     input[type="tel"] {
       width: 100%;
+      min-height: 51px;
       padding: 14px;
-      border: 1px solid #49385e;
-      border-radius: 10px;
-      background: #0c0b12;
+      border: 1px solid #40344f;
+      border-radius: 12px;
+      outline: none;
+      background: #0d0b14;
       color: #fff;
-      font-size: 16px;
+      font-size: 15px;
+      transition: border-color .2s, box-shadow .2s;
     }
-
-    .section-heading {
-      margin: 22px 0 12px;
-      font-size: 16px;
-      font-weight: bold;
+    select:focus,
+    input[type="tel"]:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px #b994ff1c;
     }
-
+    select {
+      appearance: none;
+      padding-right: 43px;
+      cursor: pointer;
+    }
+    select option {
+      background: #17131f;
+      color: white;
+    }
+    .select-arrow {
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      color: var(--purple-light);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .plan-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 25px 0 12px;
+    }
+    .plan-heading-row .field-label {
+      margin: 0;
+    }
+    .live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border: 1px solid #354536;
+      border-radius: 20px;
+      color: #b7eac7;
+      background: #17221a;
+      font-size: 10px;
+      font-weight: 750;
+    }
+    .live-tag span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+    }
     #plans {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 11px;
     }
-
     .plan-option {
       display: block;
       position: relative;
+      min-width: 0;
       cursor: pointer;
     }
-
     .plan-option input {
       position: absolute;
+      width: 1px;
+      height: 1px;
       opacity: 0;
-      pointer-events: none;
     }
-
     .plan-card {
-      min-height: 100px;
-      padding: 14px 12px;
-      border: 1px solid #3a3348;
-      border-radius: 13px;
-      background: #100f17;
-      transition: border-color .15s, background .15s;
+      position: relative;
+      display: flex;
+      min-height: 116px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 14px;
+      overflow: hidden;
+      border: 1px solid #393044;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #17131f, #100e17);
+      transition: border-color .18s, background .18s, transform .18s;
     }
-
+    .plan-option:hover .plan-card {
+      border-color: #8063a5;
+      transform: translateY(-1px);
+    }
     .plan-option input:checked + .plan-card {
-      border: 2px solid #b58aff;
-      background: #281b3d;
-      padding: 13px 11px;
+      border: 1.5px solid var(--purple);
+      background:
+        radial-gradient(circle at 100% 0%, #9c72d927, transparent 65%),
+        #251a35;
+      box-shadow: inset 0 0 0 1px #b994ff17;
     }
-
+    .plan-option input:checked + .plan-card::after {
+      content: "✓";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: grid;
+      place-items: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--purple);
+      color: #170e22;
+      font-size: 12px;
+      font-weight: 900;
+    }
     .plan-option input:focus-visible + .plan-card {
-      outline: 2px solid #fff;
+      outline: 2px solid white;
       outline-offset: 3px;
     }
-
     .plan-description {
       display: block;
-      font-size: 14px;
-      font-weight: bold;
+      max-width: 100%;
+      padding-right: 9px;
+      color: #f4effc;
+      font-size: 13px;
+      font-weight: 750;
       line-height: 1.5;
       overflow-wrap: anywhere;
     }
-
     .plan-price {
       display: block;
-      margin-top: 9px;
-      color: #d1b5ff;
-      font-size: 17px;
-      font-weight: bold;
+      margin-top: auto;
+      padding-top: 12px;
+      color: var(--purple-light);
+      font-size: 19px;
+      font-weight: 850;
+      letter-spacing: -.4px;
+      overflow-wrap: anywhere;
     }
-
     .plan-code {
       display: block;
+      max-width: 100%;
       margin-top: 7px;
-      color: #aaa2b9;
-      font-size: 10px;
+      color: #91899e;
+      font-size: 9px;
+      line-height: 1.4;
       overflow-wrap: anywhere;
     }
-
-    #selectionSummary {
-      margin-top: 15px;
-      padding: 13px;
-      border-radius: 10px;
-      background: #21182f;
-      color: #e6d9ff;
-      font-size: 14px;
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 24px 15px;
+      border: 1px dashed #453653;
+      border-radius: 14px;
+      color: #b9b1c8;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .summary-card {
+      margin-top: 19px;
+      padding: 16px;
+      border: 1px solid #453356;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #241a32, #17121f);
+    }
+    .summary-heading {
+      margin: 0 0 13px;
+      color: #d5c5f1;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .summary-line {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 7px 0;
+      color: #bdb5ca;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .summary-line strong {
+      max-width: 65%;
+      color: #f7f3ff;
+      font-size: 12px;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+    .summary-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 13px;
+      border-top: 1px solid #493657;
+    }
+    .summary-total span {
+      color: #e4d9f4;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .summary-total strong {
+      color: var(--purple-light);
+      font-size: 25px;
+      font-weight: 850;
+      letter-spacing: -.7px;
+      overflow-wrap: anywhere;
+    }
+    .input-hint {
+      margin: 8px 0 0;
+      color: #92899f;
+      font-size: 11px;
       line-height: 1.6;
     }
-
     #payButton {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
       width: 100%;
-      margin-top: 20px;
+      min-height: 54px;
+      margin-top: 21px;
       padding: 15px;
-      border: 0;
-      border-radius: 11px;
-      background: #b58aff;
-      color: #180e27;
-      font-size: 16px;
-      font-weight: bold;
+      border: 1px solid #d0b9ff;
+      border-radius: 14px;
+      background: linear-gradient(110deg, #c8aaff, #a77be9);
+      color: #1b1028;
+      font-size: 14px;
+      font-weight: 850;
+      box-shadow: 0 8px 25px #9f75e925;
       cursor: pointer;
+      transition: filter .2s, transform .2s;
     }
-
+    #payButton:not(:disabled):hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
     #payButton:disabled {
-      opacity: .55;
+      opacity: .48;
+      box-shadow: none;
       cursor: not-allowed;
     }
-
-    .notice {
-      padding: 12px;
-      border: 1px solid #47365e;
-      border-radius: 10px;
-      background: #20182b;
-      font-size: 13px;
-    }
-
     #message {
-      margin-top: 16px;
-      font-size: 14px;
+      min-height: 20px;
+      margin: 15px 0 0;
+      color: #c5b9d7;
+      font-size: 12px;
+      line-height: 1.7;
+      white-space: pre-line;
       overflow-wrap: anywhere;
     }
-
-    .muted {
-      color: #aaa4b5;
+    .sandbox-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 17px;
+      padding: 15px;
+      border: 1px solid #65502e;
+      border-radius: 15px;
+      background: #211b12;
+    }
+    .sandbox-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 31px;
+      height: 31px;
+      border-radius: 10px;
+      background: #382b16;
+      font-size: 15px;
+    }
+    .sandbox-banner strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #f2d8a0;
       font-size: 12px;
     }
-
-    @media (max-width: 340px) {
+    .sandbox-banner p {
+      margin: 0;
+      color: #c3b8a2;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+    .footer {
+      padding: 22px 8px 0;
+      color: #777083;
+      font-size: 10px;
+      line-height: 1.8;
+      text-align: center;
+    }
+    @media (max-width: 390px) {
+      .page {
+        width: min(100% - 22px, 620px);
+        padding-top: 12px;
+      }
+      .hero {
+        padding: 21px 17px;
+      }
+      .checkout-card {
+        padding: 16px;
+      }
+      .steps {
+        gap: 5px;
+      }
+      .step {
+        gap: 5px;
+        padding: 9px 5px;
+      }
+      .step-number {
+        flex-basis: 21px;
+        height: 21px;
+      }
+      .step-text {
+        font-size: 10px;
+      }
+      #plans {
+        gap: 8px;
+      }
+      .plan-card {
+        padding: 12px 10px;
+      }
+      .plan-description {
+        font-size: 12px;
+      }
+      .plan-price {
+        font-size: 17px;
+      }
+      .back-link {
+        padding: 9px;
+        font-size: 11px;
+      }
+    }
+    @media (max-width: 310px) {
       #plans {
         grid-template-columns: 1fr;
       }
     }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
-
 <body>
-<main>
-  <a href="dashboard.html">← Back to Dashboard</a>
-
-  <h1>📶 Buy Data</h1>
-  <p>Select a network, choose a bundle and enter the recipient's number.</p>
-
-  <section class="card">
-    <form id="dataForm">
-      <label class="field-label" for="network">
-        Mobile network
-      </label>
-
-      <select id="network" required>
-        <option value="mtn_data">MTN</option>
-        <option value="airtel_data">Airtel</option>
-        <option value="glo_data">Glo</option>
-        <option value="9mobile_data">9mobile</option>
-      </select>
-
-      <div class="section-heading">Choose your data plan</div>
-
-      <div id="plans" aria-label="Available data plans">
-        <p>Loading available plans...</p>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="dashboard.html" aria-label="PayHub dashboard">
+        <span class="brand-mark">P</span>
+        <span>
+          <span class="brand-name">Ajoks PayHub</span>
+          <span class="brand-subtitle">Digital services</span>
+        </span>
+      </a>
+      <a class="back-link" href="dashboard.html">
+        <span aria-hidden="true">←</span>
+        Dashboard
+      </a>
+    </header>
+    <section class="hero">
+      <span class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        Stay connected
+      </span>
+      <h1>Buy Data<span style="color:#c7a7ff">.</span></h1>
+      <p>
+        Choose your network, find a data bundle and enter the
+        number you want to recharge.
+      </p>
+    </section>
+    <div class="steps" aria-label="Purchase steps">
+      <div class="step">
+        <span class="step-number">01</span>
+        <span class="step-text">Choose network</span>
       </div>
-
-      <div id="selectionSummary" aria-live="polite">
-        Loading supplier prices...
+      <div class="step">
+        <span class="step-number">02</span>
+        <span class="step-text">Pick a plan</span>
       </div>
-
-      <label class="field-label" for="phoneNumber">
-        Recipient phone number
-      </label>
-
-      <input
-        id="phoneNumber"
-        type="tel"
-        inputmode="numeric"
-        autocomplete="tel-national"
-        placeholder="08011111111"
-        pattern="0[0-9]{10}"
-        maxlength="11"
-        required
-      >
-
-      <button id="payButton" type="submit" disabled>
-        Pay
-      </button>
-
-      <p id="message" role="status" aria-live="polite"></p>
-    </form>
-  </section>
-
-  <section class="card">
-    <p class="notice">
-      Sandbox testing only. The Pay button calls the Paybeta sandbox
-      data-purchase function, not a live payment checkout. This does
-      not charge your customer or debit a PayHub customer wallet.
-      Do not use real customer payment details for this test.
-    </p>
-    <p class="muted">
-      Bundle prices and codes come from the supplier response.
-      Your customer selling prices and live payment integration
-      must be configured separately.
-    </p>
-  </section>
-</main>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-(function () {
-  "use strict";
-
-  const SUPABASE_URL =
-    "https://rsrpxgmpcypyybzdidbj.supabase.co";
-
-  const SUPABASE_PUBLISHABLE_KEY =
-    "sb_publishable_5RNJKNpdSEVibrtyrTwK0A_k3Zfid3O";
-
-  const client = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-  );
-
-  const form = document.getElementById("dataForm");
-  const network = document.getElementById("network");
-  const plans = document.getElementById("plans");
-  const phoneNumber = document.getElementById("phoneNumber");
-  const payButton = document.getElementById("payButton");
-  const message = document.getElementById("message");
-  const summary = document.getElementById("selectionSummary");
-
-  let availableBundles = [];
-  let loading = false;
-  let purchasing = false;
-  let loadVersion = 0;
-
-  function showMessage(text) {
-    message.textContent = text;
-  }
-
-  function formatPrice(value) {
-    if (value === null || value === undefined || value === "") {
-      return "Price unavailable";
-    }
-
-    const amount = Number(value);
-
-    if (!Number.isFinite(amount) || amount < 0) {
-      return "Price unavailable";
-    }
-
-    return "₦" + amount.toLocaleString("en-NG", {
-      maximumFractionDigits: 2
-    });
-  }
-
-  function selectedBundle() {
-    const selected = form.querySelector(
-      'input[name="dataPlan"]:checked'
+      <div class="step">
+        <span class="step-number">03</span>
+        <span class="step-text">Test purchase</span>
+      </div>
+    </div>
+    <section class="checkout-card">
+      <div class="section-title">
+        <span class="section-icon" aria-hidden="true">📱</span>
+        Your data order
+      </div>
+      <p class="section-subtitle">
+        Select a network and choose from the bundles returned by
+        the supplier.
+      </p>
+      <form id="dataForm">
+        <label class="field-label" for="network">Mobile network</label>
+        <div class="network-select-wrap">
+          <select id="network" required>
+            <option value="mtn_data">MTN</option>
+            <option value="airtel_data">Airtel</option>
+            <option value="glo_data">Glo</option>
+            <option value="9mobile_data">9mobile</option>
+          </select>
+          <span class="select-arrow" aria-hidden="true">⌄</span>
+        </div>
+        <div class="plan-heading-row">
+          <label class="field-label" for="phoneNumber">
+            Choose a data plan
+          </label>
+          <span class="live-tag">
+            <span></span>
+            Supplier plans
+          </span>
+        </div>
+        <div id="plans" aria-label="Available data plans" aria-live="polite">
+          <div class="empty-state">Loading available plans...</div>
+        </div>
+        <div class="summary-card" aria-live="polite">
+          <p class="summary-heading">Order summary</p>
+          <div class="summary-line">
+            <span>Network</span>
+            <strong id="summaryNetwork">MTN</strong>
+          </div>
+          <div class="summary-line">
+            <span>Selected plan</span>
+            <strong id="summaryPlan">Choose a plan</strong>
+          </div>
+          <div class="summary-total">
+            <span>Supplier price</span>
+            <strong id="summaryPrice">—</strong>
+          </div>
+        </div>
+        <label class="field-label" for="phoneNumber">
+          Recipient phone number
+        </label>
+        <input
+          id="phoneNumber"
+          type="tel"
+          inputmode="numeric"
+          autocomplete="tel-national"
+          placeholder="08011111111"
+          pattern="0[0-9]{10}"
+          maxlength="11"
+          required
+        >
+        <p class="input-hint">
+          Enter the 11-digit Nigerian mobile number that should
+          receive the data.
+        </p>
+        <button id="payButton" type="submit" disabled>
+          <span aria-hidden="true">↗</span>
+          Run sandbox purchase test
+        </button>
+        <p id="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <aside class="sandbox-banner">
+      <span class="sandbox-icon" aria-hidden="true">⚠️</span>
+      <div>
+        <strong>Sandbox mode — testing only</strong>
+        <p>
+          This page currently calls the Paybeta sandbox purchase
+          function. It is not a live checkout and does not charge
+          a customer or debit a PayHub wallet. Do not enter real
+          customer payment details for this test.
+        </p>
+      </div>
+    </aside>
+    <footer class="footer">
+      Ajoks PayHub · Data services<br>
+      Supplier prices are not necessarily your final selling prices.
+      Live payment checkout must be connected separately.
+    </footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  (function () {
+    "use strict";
+    const SUPABASE_URL =
+      "https://rsrpxgmpcypyybzdidbj.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_5RNJKNpdSEVibrtyrTwK0A_k3Zfid3O";
+    const client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
     );
-
-    if (!selected) return null;
-
-    return availableBundles.find(function (bundle) {
-      return bundle.code === selected.value;
-    }) || null;
-  }
-
-  function updateSummary() {
-    const bundle = selectedBundle();
-
-    if (!bundle) {
-      summary.textContent =
-        "Select a data plan to see its supplier price.";
-
+    const form = document.getElementById("dataForm");
+    const network = document.getElementById("network");
+    const plans = document.getElementById("plans");
+    const phoneNumber = document.getElementById("phoneNumber");
+    const payButton = document.getElementById("payButton");
+    const message = document.getElementById("message");
+    const summaryNetwork = document.getElementById("summaryNetwork");
+    const summaryPlan = document.getElementById("summaryPlan");
+    const summaryPrice = document.getElementById("summaryPrice");
+    let availableBundles = [];
+    let loading = false;
+    let purchasing = false;
+    let loadVersion = 0;
+    function showMessage(text) {
+      message.textContent = text;
+    }
+    function formatPrice(value) {
+      if (value === null || value === undefined || value === "") {
+        return "Price unavailable";
+      }
+      const amount = Number(value);
+      if (!Number.isFinite(amount) || amount < 0) {
+        return "Price unavailable";
+      }
+      return "₦" + amount.toLocaleString("en-NG", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      });
+    }
+    function networkName(value) {
+      const names = {
+        mtn_data: "MTN",
+        airtel_data: "Airtel",
+        glo_data: "Glo",
+        "9mobile_data": "9mobile"
+      };
+      return names[value] || value;
+    }
+    function selectedBundle() {
+      const selected = form.querySelector(
+        'input[name="dataPlan"]:checked'
+      );
+      if (!selected) return null;
+      return availableBundles.find(function (bundle) {
+        return bundle.code === selected.value;
+      }) || null;
+    }
+    function updateSummary() {
+      const bundle = selectedBundle();
+      summaryNetwork.textContent = networkName(network.value);
+      if (!bundle) {
+        summaryPlan.textContent = "Choose a plan";
+        summaryPrice.textContent = "—";
+      } else {
+        summaryPlan.textContent =
+          bundle.description || "Data bundle";
+        summaryPrice.textContent = formatPrice(bundle.price);
+      }
       payButton.disabled =
-        loading || purchasing || availableBundles.length === 0;
-
-      return;
+        loading || purchasing || !bundle;
     }
-
-    summary.textContent =
-      bundle.description + " — " + formatPrice(bundle.price);
-
-    payButton.disabled =
-      loading || purchasing || availableBundles.length === 0;
-  }
-
-  function showLoading() {
-    plans.replaceChildren();
-
-    const text = document.createElement("p");
-    text.textContent = "Loading plans automatically...";
-    plans.appendChild(text);
-
-    summary.textContent = "Checking available supplier bundles...";
-    payButton.disabled = true;
-  }
-
-  function showPlans(bundles) {
-    plans.replaceChildren();
-
-    availableBundles = bundles.filter(function (bundle) {
-      return bundle &&
-        typeof bundle.code === "string" &&
-        bundle.code.trim() !== "" &&
-        bundle.price !== null &&
-        bundle.price !== undefined &&
-        bundle.price !== "" &&
-        Number.isFinite(Number(bundle.price)) &&
-        Number(bundle.price) >= 0;
-    });
-
-    if (availableBundles.length === 0) {
-      const text = document.createElement("p");
-      text.textContent =
-        "No selectable bundles were returned. Please try again later.";
-      plans.appendChild(text);
-      summary.textContent = "No valid plans are available.";
-      payButton.disabled = true;
-      return;
-    }
-
-    availableBundles.forEach(function (bundle, index) {
-      const label = document.createElement("label");
-      label.className = "plan-option";
-
-      const radio = document.createElement("input");
-      radio.type = "radio";
-      radio.name = "dataPlan";
-      radio.value = bundle.code;
-      radio.required = true;
-
-      const card = document.createElement("span");
-      card.className = "plan-card";
-
-      const description = document.createElement("span");
-      description.className = "plan-description";
-      description.textContent =
-        bundle.description || "Data bundle";
-
-      const price = document.createElement("span");
-      price.className = "plan-price";
-      price.textContent = formatPrice(bundle.price);
-
-      const code = document.createElement("span");
-      code.className = "plan-code";
-      code.textContent = "Plan code: " + bundle.code;
-
-      card.appendChild(description);
-      card.appendChild(price);
-      card.appendChild(code);
-
-      label.appendChild(radio);
-      label.appendChild(card);
-      plans.appendChild(label);
-
-      radio.addEventListener("change", updateSummary);
-
-      // Automatically select the first returned plan.
-      if (index === 0) {
-        radio.checked = true;
-      }
-    });
-
-    updateSummary();
-  }
-
-  async function loadBundles() {
-    const thisLoad = ++loadVersion;
-
-    loading = true;
-    availableBundles = [];
-    showLoading();
-    showMessage("Loading supplier plans...");
-
-    try {
-      const { data: sessionData, error: sessionError } =
-        await client.auth.getSession();
-
-      if (sessionError) throw sessionError;
-
-      if (!sessionData.session) {
-        throw new Error(
-          "Please sign in before loading data plans."
-        );
-      }
-
-      const { data, error } = await client.functions.invoke(
-        "paybeta-data-sandbox-check",
-        {
-          body: {
-            service: network.value
-          }
-        }
-      );
-
-      if (error) {
-        let detail = error.message || "Could not load bundles.";
-
-        try {
-          if (error.context &&
-              typeof error.context.json === "function") {
-            const payload = await error.context.json();
-
-            if (payload && payload.error) {
-              detail = payload.error;
-            }
-          }
-        } catch (_) {}
-
-        throw new Error(detail);
-      }
-
-      if (!data || !Array.isArray(data.bundles)) {
-        throw new Error(
-          "The supplier returned an unexpected bundle response."
-        );
-      }
-
-      if (data.upstream_status !== 200 ||
-          data.paybeta_status !== "successful") {
-        throw new Error(
-          data.error ||
-          "Paybeta did not confirm a successful bundle-list response."
-        );
-      }
-
-      // Ignore old responses if the user changes network while loading.
-      if (thisLoad !== loadVersion) return;
-
-      showPlans(data.bundles);
-
-      if (availableBundles.length > 0) {
-        showMessage(
-          "Loaded " + availableBundles.length +
-          " supplier plans. Choose a plan and continue with Pay."
-        );
-      } else {
-        showMessage(
-          "The request succeeded, but no usable plans were returned."
-        );
-      }
-    } catch (error) {
-      if (thisLoad !== loadVersion) return;
-
-      console.error("Data bundle loading error:", error);
-
-      availableBundles = [];
+    function showLoading() {
       plans.replaceChildren();
-
-      const text = document.createElement("p");
-      text.textContent = "Plans could not be loaded.";
-      plans.appendChild(text);
-
-      summary.textContent = "No plan selected.";
-      showMessage(
-        error.message || "Unable to load plans. Please try again later."
-      );
+      const state = document.createElement("div");
+      state.className = "empty-state";
+      state.textContent = "Checking available supplier bundles…";
+      plans.appendChild(state);
+      summaryNetwork.textContent = networkName(network.value);
+      summaryPlan.textContent = "Loading plans…";
+      summaryPrice.textContent = "—";
       payButton.disabled = true;
-    } finally {
-      if (thisLoad === loadVersion) {
-        loading = false;
-        updateSummary();
+    }
+    function showPlans(bundles) {
+      plans.replaceChildren();
+      availableBundles = bundles.filter(function (bundle) {
+        return bundle &&
+          typeof bundle.code === "string" &&
+          bundle.code.trim() !== "" &&
+          bundle.price !== null &&
+          bundle.price !== undefined &&
+          bundle.price !== "" &&
+          Number.isFinite(Number(bundle.price)) &&
+          Number(bundle.price) >= 0;
+      });
+      if (availableBundles.length === 0) {
+        const state = document.createElement("div");
+        state.className = "empty-state";
+        state.textContent =
+          "No selectable bundles were returned. Please try again later.";
+        plans.appendChild(state);
+        summaryPlan.textContent = "No plans available";
+        summaryPrice.textContent = "—";
+        payButton.disabled = true;
+        return;
       }
-    }
-  }
-
-  network.addEventListener("change", function () {
-    loadBundles();
-  });
-
-  phoneNumber.addEventListener("input", function () {
-    phoneNumber.value = phoneNumber.value
-      .replace(/\D/g, "")
-      .slice(0, 11);
-  });
-
-  form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    if (loading || purchasing) return;
-
-    const bundle = selectedBundle();
-
-    if (!bundle) {
-      showMessage("Please select a data plan first.");
-      return;
-    }
-
-    const recipient = phoneNumber.value.trim();
-
-    if (!/^0\d{10}$/.test(recipient)) {
-      showMessage(
-        "Enter a valid 11-digit Nigerian phone number."
-      );
-      phoneNumber.focus();
-      return;
-    }
-
-    // The existing purchase sandbox function currently supports MTN only.
-    if (network.value !== "mtn_data") {
-      showMessage(
-        "Plan selection works for this network, but the existing " +
-        "sandbox purchase function currently supports MTN data only."
-      );
-      return;
-    }
-
-    const amount = Number(bundle.price);
-
-    if (!Number.isSafeInteger(amount) ||
-        amount < 1 ||
-        amount > 100000) {
-      showMessage(
-        "The selected price cannot be used for the sandbox test."
-      );
-      return;
-    }
-
-    const confirmed = window.confirm(
-      "SANDBOX TEST ONLY\n\n" +
-      "Network: MTN\n" +
-      "Plan: " + bundle.description + "\n" +
-      "Supplier price: " + formatPrice(bundle.price) + "\n" +
-      "Recipient: " + recipient + "\n\n" +
-      "This calls the Paybeta sandbox purchase endpoint. " +
-      "It is not a live customer payment. Continue?"
-    );
-
-    if (!confirmed) return;
-
-    purchasing = true;
-    payButton.disabled = true;
-    payButton.textContent = "Testing...";
-    showMessage("Sending the sandbox test request...");
-
-    try {
-      const { data: sessionData, error: sessionError } =
-        await client.auth.getSession();
-
-      if (sessionError) throw sessionError;
-
-      if (!sessionData.session) {
-        throw new Error(
-          "Your session has expired. Please sign in again."
+      availableBundles.forEach(function (bundle, index) {
+        const label = document.createElement("label");
+        label.className = "plan-option";
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "dataPlan";
+        radio.value = bundle.code;
+        radio.required = true;
+        radio.setAttribute(
+          "aria-label",
+          (bundle.description || "Data bundle") +
+          ", " + formatPrice(bundle.price)
         );
-      }
-
-      const { data, error } = await client.functions.invoke(
-        "paybeta-data-purchase-sandbox-check",
-        {
-          body: {
-            service: network.value,
-            code: bundle.code,
-            amount: amount,
-            phoneNumber: recipient
-          }
+        const card = document.createElement("span");
+        card.className = "plan-card";
+        const description = document.createElement("span");
+        description.className = "plan-description";
+        description.textContent =
+          bundle.description || "Data bundle";
+        const price = document.createElement("span");
+        price.className = "plan-price";
+        price.textContent = formatPrice(bundle.price);
+        const code = document.createElement("span");
+        code.className = "plan-code";
+        code.textContent = "Code: " + bundle.code;
+        card.appendChild(description);
+        card.appendChild(price);
+        card.appendChild(code);
+        label.appendChild(radio);
+        label.appendChild(card);
+        plans.appendChild(label);
+        radio.addEventListener("change", updateSummary);
+        if (index === 0) {
+          radio.checked = true;
         }
-      );
-
-      if (error) {
-        let detail = error.message || "Sandbox test failed.";
-
-        try {
-          if (error.context &&
-              typeof error.context.json === "function") {
-            const payload = await error.context.json();
-
-            if (payload && payload.error) {
-              detail = payload.error;
-            }
-          }
-        } catch (_) {}
-
-        throw new Error(detail);
-      }
-
-      if (!data) {
-        throw new Error("No response was returned by the sandbox.");
-      }
-
-      const resultStatus = String(data.paybeta_status || "")
-        .toLowerCase();
-
-      if (data.upstream_status === 200 &&
-          resultStatus === "successful") {
-        const resultData = data.data || {};
-
-        showMessage(
-          "Sandbox response: Successful.\n" +
-          "Plan: " + (resultData.biller || bundle.description) + "\n" +
-          "Amount: " + formatPrice(resultData.amount ?? amount) + "\n" +
-          "Reference: " + (resultData.reference || "Not provided") +
-          "\n\nNo live customer payment or PayHub wallet debit occurred."
-        );
-      } else {
-        showMessage(
-          "Sandbox response: " +
-          (data.message || resultStatus || "Not confirmed") +
-          ".\nNo live customer payment or PayHub wallet debit occurred."
-        );
-      }
-    } catch (error) {
-      console.error("Data sandbox purchase test:", error);
-
-      showMessage(
-        error.message ||
-        "The sandbox test could not be completed."
-      );
-    } finally {
-      purchasing = false;
-      payButton.textContent = "Pay";
+      });
       updateSummary();
     }
-  });
-
-  // Load bundles automatically as soon as the page opens.
-  loadBundles();
-})();
-</script>
+    async function loadBundles() {
+      const thisLoad = ++loadVersion;
+      loading = true;
+      availableBundles = [];
+      showLoading();
+      showMessage("Loading supplier plans…");
+      try {
+        const { data: sessionData, error: sessionError } =
+          await client.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionData.session) {
+          throw new Error(
+            "Please sign in before loading data plans."
+          );
+        }
+        const { data, error } = await client.functions.invoke(
+          "paybeta-data-sandbox-check",
+          {
+            body: {
+              service: network.value
+            }
+          }
+        );
+        if (error) {
+          let detail = error.message || "Could not load bundles.";
+          try {
+            if (error.context &&
+                typeof error.context.json === "function") {
+              const payload = await error.context.json();
+              if (payload && payload.error) {
+                detail = payload.error;
+              }
+            }
+          } catch (_) {}
+          throw new Error(detail);
+        }
+        if (!data || !Array.isArray(data.bundles)) {
+          throw new Error(
+            "The supplier returned an unexpected bundle response."
+          );
+        }
+        if (data.upstream_status !== 200 ||
+            data.paybeta_status !== "successful") {
+          throw new Error(
+            data.error ||
+            "Paybeta did not confirm a successful bundle-list response."
+          );
+        }
+        if (thisLoad !== loadVersion) return;
+        showPlans(data.bundles);
+        if (availableBundles.length > 0) {
+          showMessage(
+            "Loaded " + availableBundles.length +
+            " supplier plans. Select a plan to review the order."
+          );
+        } else {
+          showMessage(
+            "The request succeeded, but no usable plans were returned."
+          );
+        }
+      } catch (error) {
+        if (thisLoad !== loadVersion) return;
+        console.error("Data bundle loading error:", error);
+        availableBundles = [];
+        plans.replaceChildren();
+        const state = document.createElement("div");
+        state.className = "empty-state";
+        state.textContent = "Plans could not be loaded.";
+        plans.appendChild(state);
+        summaryPlan.textContent = "Unavailable";
+        summaryPrice.textContent = "—";
+        showMessage(
+          error.message ||
+          "Unable to load plans. Please try again later."
+        );
+        payButton.disabled = true;
+      } finally {
+        if (thisLoad === loadVersion) {
+          loading = false;
+          updateSummary();
+        }
+      }
+    }
+    network.addEventListener("change", function () {
+      loadBundles();
+    });
+    phoneNumber.addEventListener("input", function () {
+      phoneNumber.value = phoneNumber.value
+        .replace(/\D/g, "")
+        .slice(0, 11);
+    });
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (loading || purchasing) return;
+      const bundle = selectedBundle();
+      if (!bundle) {
+        showMessage("Please select a data plan first.");
+        return;
+      }
+      const recipient = phoneNumber.value.trim();
+      if (!/^0\d{10}$/.test(recipient)) {
+        showMessage(
+          "Enter a valid 11-digit Nigerian phone number."
+        );
+        phoneNumber.focus();
+        return;
+      }
+      if (network.value !== "mtn_data") {
+        showMessage(
+          "Plan selection is available, but the current sandbox " +
+          "purchase function supports MTN data only."
+        );
+        return;
+      }
+      const amount = Number(bundle.price);
+      if (!Number.isSafeInteger(amount) ||
+          amount < 1 ||
+          amount > 100000) {
+        showMessage(
+          "The selected supplier price cannot be used for this sandbox test."
+        );
+        return;
+      }
+      const confirmed = window.confirm(
+        "PAYHUB SANDBOX TEST ONLY\n\n" +
+        "Network: MTN\n" +
+        "Plan: " + bundle.description + "\n" +
+        "Supplier price: " + formatPrice(bundle.price) + "\n" +
+        "Recipient: " + recipient + "\n\n" +
+        "This is not a live customer payment. Continue with the sandbox test?"
+      );
+      if (!confirmed) return;
+      purchasing = true;
+      payButton.disabled = true;
+      payButton.textContent = "Testing purchase…";
+      showMessage("Sending the sandbox test request…");
+      try {
+        const { data: sessionData, error: sessionError } =
+          await client.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionData.session) {
+          throw new Error(
+            "Your session has expired. Please sign in again."
+          );
+        }
+        const { data, error } = await client.functions.invoke(
+          "paybeta-data-purchase-sandbox-check",
+          {
+            body: {
+              service: network.value,
+              code: bundle.code,
+              amount: amount,
+              phoneNumber: recipient
+            }
+          }
+        );
+        if (error) {
+          let detail = error.message || "Sandbox test failed.";
+          try {
+            if (error.context &&
+                typeof error.context.json === "function") {
+              const payload = await error.context.json();
+              if (payload && payload.error) {
+                detail = payload.error;
+              }
+            }
+          } catch (_) {}
+          throw new Error(detail);
+        }
+        if (!data) {
+          throw new Error(
+            "No response was returned by the sandbox."
+          );
+        }
+        const resultStatus =
+          String(data.paybeta_status || "").toLowerCase();
+        if (data.upstream_status === 200 &&
+            resultStatus === "successful") {
+          const resultData = data.data || {};
+          showMessage(
+            "Sandbox response: Successful.\n" +
+            "Plan: " +
+            (resultData.biller || bundle.description) + "\n" +
+            "Amount: " +
+            formatPrice(resultData.amount ?? amount) + "\n" +
+            "Reference: " +
+            (resultData.reference || "Not provided") +
+            "\n\nNo live customer payment or PayHub wallet debit occurred."
+          );
+        } else {
+          showMessage(
+            "Sandbox response: " +
+            (data.message || resultStatus || "Not confirmed") +
+            ".\nNo live customer payment or PayHub wallet debit occurred."
+          );
+        }
+      } catch (error) {
+        console.error("Data sandbox purchase test:", error);
+        showMessage(
+          error.message ||
+          "The sandbox test could not be completed."
+        );
+      } finally {
+        purchasing = false;
+        payButton.textContent = "↗ Run sandbox purchase test";
+        updateSummary();
+      }
+    });
+    loadBundles();
+  })();
+  </script>
 </body>
 </html>
