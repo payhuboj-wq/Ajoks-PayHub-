@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Entertainment Subscription | Ajoks PayHub</title>
+  <meta name="theme-color" content="#0b0b10">
+  <meta name="description" content="Entertainment subscriptions on Ajoks PayHub.">
+
+  <style>
+    :root {
+      --bg: #0b0b10;
+      --panel: #17151e;
+      --panel-light: #211b2c;
+      --purple: #a77bfa;
+      --purple-light: #d4c0ff;
+      --silver: #c5c5d0;
+      --text: #ffffff;
+      --muted: #aaa5b5;
+      --border: #342b42;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 35px;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 16px;
+      background: #111016;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--purple);
+    }
+
+    .profile-link {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      border-radius: 50%;
+      background: var(--panel-light);
+      border: 1px solid #7755a7;
+      text-decoration: none;
+      font-size: 21px;
+    }
+
+    main {
+      max-width: 680px;
+      margin: auto;
+      padding: 22px 16px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 22px;
+      color: var(--purple-light);
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 25px 20px;
+      margin-bottom: 24px;
+      border: 1px solid #7551a6;
+      border-radius: 19px;
+      background: linear-gradient(135deg, #55358b, #241731 78%);
+    }
+
+    .hero-icon {
+      width: 55px;
+      height: 55px;
+      display: grid;
+      place-items: center;
+      background: #ffffff18;
+      border: 1px solid #c9b1ed;
+      border-radius: 15px;
+      font-size: 29px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 25px;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #e1d5f6;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .section-title {
+      font-size: 19px;
+      margin-bottom: 14px;
+    }
+
+    .service-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .service-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: var(--panel);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid #40304f;
+      border-radius: 12px;
+      background: #2a2038;
+      font-size: 24px;
+    }
+
+    .service-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .service-info h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .service-info p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .status {
+      display: inline-block;
+      flex-shrink: 0;
+      padding: 6px 8px;
+      border: 1px solid #66537d;
+      border-radius: 8px;
+      color: var(--purple-light);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .notice {
+      margin-top: 20px;
+      padding: 16px;
+      background: var(--panel-light);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .notice h2 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .notice p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .back-button {
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      background: var(--purple);
+      color: #160e20;
+      border-radius: 10px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    footer {
+      padding: 24px 10px;
+      text-align: center;
+      color: #777180;
+      font-size: 12px;
+    }
+
+    @media (max-width: 390px) {
+      .service-card {
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .status {
+        font-size: 9px;
+        padding: 5px 6px;
+      }
+
+      .hero h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a href="dashboard.html" class="brand">
+      Ajoks <span>PayHub</span>
+    </a>
+
+    <a href="profile.html"
+       class="profile-link"
+       aria-label="Open profile">
+      👤
+    </a>
+  </header>
+
+  <main>
+    <a href="dashboard.html" class="back-link">
+      ← Back to Dashboard
+    </a>
+
+    <section class="hero">
+      <div class="hero-icon">🎬</div>
+      <h1>Entertainment Subscription</h1>
+      <p>
+        Explore entertainment services from Ajoks PayHub.
+        Available plans and secure payments will appear here
+        once our service provider is connected.
+      </p>
+    </section>
+
+    <h2 class="section-title">Entertainment Services</h2>
+
+    <section class="service-list" aria-label="Entertainment services">
+      <article class="service-card">
+        <div class="service-icon">📺</div>
+        <div class="service-info">
+          <h3>Streaming Subscriptions</h3>
+          <p>Streaming platforms and eligible digital plans.</p>
+        </div>
+        <span class="status">COMING SOON</span>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🎞️</div>
+        <div class="service-info">
+          <h3>Movie & TV Services</h3>
+          <p>Supported movie and television entertainment plans.</p>
+        </div>
+        <span class="status">COMING SOON</span>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🎵</div>
+        <div class="service-info">
+          <h3>Digital Entertainment</h3>
+          <p>Other eligible digital entertainment subscriptions.</p>
+        </div>
+        <span class="status">COMING SOON</span>
+      </article>
+    </section>
+
+    <section class="notice">
+      <h2>Why can't I purchase yet?</h2>
+      <p>
+        We are preparing this service. Purchases will be enabled
+        after the provider, available plans, prices and payment
+        processing have been tested. No payment can be made
+        from this page at the moment.
+      </p>
+    </section>
+
+    <a href="dashboard.html" class="back-button">
+      Return to Dashboard
+    </a>
+
+    <footer>
+      © 2026 Ajoks PayHub. All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>
