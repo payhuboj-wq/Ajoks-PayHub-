@@ -5,14 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0915">
-  <meta name="description" content="Pay electricity bills with Ajoks PayHub.">
+  <meta name="description" content="Electricity payments with Ajoks PayHub.">
   <title>Electricity Payment | Ajoks PayHub</title>
 
   <style>
     :root {
       --bg: #0b0915;
       --panel: #151124;
-      --panel-light: #201832;
       --purple: #8957ff;
       --purple-light: #a98aff;
       --silver: #d5d2e0;
@@ -22,9 +21,7 @@
       --danger: #ff858f;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -40,9 +37,7 @@
         var(--bg);
     }
 
-    button, input, select {
-      font: inherit;
-    }
+    button, input, select { font: inherit; }
 
     .page {
       width: min(100% - 28px, 620px);
@@ -64,14 +59,9 @@
       letter-spacing: -.5px;
     }
 
-    .brand span {
-      color: var(--purple-light);
-    }
+    .brand span { color: var(--purple-light); }
 
     .back {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       padding: 10px 13px;
       color: var(--silver);
       text-decoration: none;
@@ -81,9 +71,7 @@
       font-size: 13px;
     }
 
-    .heading {
-      margin-bottom: 22px;
-    }
+    .heading { margin-bottom: 22px; }
 
     .eyebrow {
       color: var(--purple-light);
@@ -111,9 +99,7 @@
       border: 1px solid var(--border);
       border-radius: 22px;
       background: linear-gradient(
-        145deg,
-        rgba(31, 23, 52, .97),
-        rgba(17, 14, 30, .98)
+        145deg, rgba(31, 23, 52, .97), rgba(17, 14, 30, .98)
       );
       box-shadow: 0 18px 55px rgba(0, 0, 0, .23);
     }
@@ -131,9 +117,7 @@
       margin: 0 0 20px;
     }
 
-    .field {
-      margin-bottom: 18px;
-    }
+    .field { margin-bottom: 18px; }
 
     label {
       display: block;
@@ -159,9 +143,7 @@
       box-shadow: 0 0 0 3px rgba(137, 87, 255, .12);
     }
 
-    input::placeholder {
-      color: #777187;
-    }
+    input::placeholder { color: #777187; }
 
     select option {
       color: #fff;
@@ -174,9 +156,7 @@
       gap: 10px;
     }
 
-    .type-option {
-      position: relative;
-    }
+    .type-option { position: relative; }
 
     .type-option input {
       position: absolute;
@@ -203,11 +183,11 @@
       color: #fff;
     }
 
-    .amount-note {
+    .amount-note, .provider-status {
       margin-top: 7px;
       color: var(--muted);
       font-size: 11px;
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
     .button {
@@ -228,17 +208,6 @@
       cursor: not-allowed;
     }
 
-    .secondary-button {
-      width: 100%;
-      margin-top: 10px;
-      min-height: 43px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: var(--silver);
-      background: rgba(255,255,255,.035);
-      cursor: pointer;
-    }
-
     .status {
       display: none;
       margin-top: 17px;
@@ -249,9 +218,7 @@
       overflow-wrap: anywhere;
     }
 
-    .status.show {
-      display: block;
-    }
+    .status.show { display: block; }
 
     .status.info {
       color: #d6c9ff;
@@ -271,13 +238,6 @@
       border: 1px solid rgba(255, 133, 143, .22);
     }
 
-    .provider-status {
-      margin-top: 9px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.6;
-    }
-
     .notice {
       margin-top: 18px;
       padding: 14px;
@@ -289,9 +249,7 @@
       line-height: 1.7;
     }
 
-    .notice strong {
-      color: var(--silver);
-    }
+    .notice strong { color: var(--silver); }
 
     .footer {
       margin-top: 22px;
@@ -302,13 +260,8 @@
     }
 
     @media (max-width: 390px) {
-      .card {
-        padding: 17px;
-      }
-
-      .page {
-        width: min(100% - 20px, 620px);
-      }
+      .card { padding: 17px; }
+      .page { width: min(100% - 20px, 620px); }
     }
   </style>
 </head>
@@ -325,31 +278,26 @@
       <h1>Electricity Payment</h1>
       <p class="subtitle">
         Select your electricity provider, enter your meter details,
-        and validate the account before proceeding.
+        and validate your account before proceeding.
       </p>
     </section>
 
     <section class="card">
       <h2 class="card-title">Electricity details</h2>
       <p class="card-subtitle">
-        Provider names are requested from your configured Paybeta
-        sandbox function when this page opens.
+        Your available electricity providers are loaded automatically.
       </p>
 
       <form id="electricityForm">
         <div class="field">
           <label for="provider">Electricity provider</label>
-          <select id="provider" required>
+          <select id="provider" required disabled>
             <option value="">Loading providers...</option>
           </select>
           <div id="providerStatus" class="provider-status"
                aria-live="polite">
             Connecting to the provider service...
           </div>
-          <button type="button" id="reloadProviders"
-                  class="secondary-button">
-            Reload providers
-          </button>
         </div>
 
         <div class="field">
@@ -370,33 +318,28 @@
 
         <div class="field">
           <label for="meterNumber">Meter number</label>
-          <input
-            id="meterNumber"
-            type="text"
-            inputmode="numeric"
-            autocomplete="off"
-            placeholder="Enter your meter number"
-            minlength="5"
-            maxlength="30"
-            required
-          >
+          <input id="meterNumber"
+                 type="text"
+                 inputmode="numeric"
+                 autocomplete="off"
+                 placeholder="Enter your meter number"
+                 minlength="5"
+                 maxlength="30"
+                 required>
         </div>
 
         <div class="field">
           <label for="amount">Intended payment amount (₦)</label>
-          <input
-            id="amount"
-            type="number"
-            inputmode="decimal"
-            min="1"
-            max="1000000"
-            step="1"
-            placeholder="e.g. 2000"
-            required
-          >
+          <input id="amount"
+                 type="number"
+                 inputmode="decimal"
+                 min="1"
+                 max="1000000"
+                 step="1"
+                 placeholder="e.g. 2000"
+                 required>
           <div class="amount-note">
-            This amount is for reference during this test.
-            No money will be charged by this page.
+            For this sandbox test only. This page will not charge you.
           </div>
         </div>
 
@@ -405,21 +348,20 @@
         </button>
       </form>
 
-      <div id="result" class="status" role="status"
-           aria-live="polite"></div>
+      <div id="result" class="status"
+           role="status" aria-live="polite"></div>
     </section>
 
     <section class="notice">
       <strong>Sandbox test only</strong><br>
-      This page checks provider loading and meter validation.
-      It does not make a real electricity payment, debit your
-      PayHub wallet, create a completed order, or issue an electricity
-      token. Do not enter sensitive account credentials here.
+      This page tests provider loading and meter validation. It does
+      not make a real payment, debit a wallet, complete an order, or
+      issue an electricity token. Real purchases require a separate,
+      verified server-side purchase flow.
     </section>
 
     <footer class="footer">
-      Ajoks PayHub · Secure utility experience<br>
-      Real purchases must be enabled separately on the server.
+      Ajoks PayHub · Secure utility experience
     </footer>
   </main>
 
@@ -448,7 +390,6 @@
 
       const providerSelect = document.getElementById("provider");
       const providerStatus = document.getElementById("providerStatus");
-      const reloadButton = document.getElementById("reloadProviders");
       const form = document.getElementById("electricityForm");
       const validateButton = document.getElementById("validateButton");
       const resultBox = document.getElementById("result");
@@ -472,10 +413,7 @@
 
       function getMessage(payload, fallback) {
         if (!payload) return fallback;
-
-        if (typeof payload === "string") {
-          return payload.slice(0, 700);
-        }
+        if (typeof payload === "string") return payload.slice(0, 700);
 
         return safeText(
           payload.message ||
@@ -488,9 +426,7 @@
 
       async function getSession() {
         const { data, error } = await client.auth.getSession();
-
         if (error) throw error;
-
         return data?.session || null;
       }
 
@@ -498,44 +434,29 @@
         if (!value || depth > 7) return;
 
         if (Array.isArray(value)) {
-          if (
-            value.length &&
-            value.some(item =>
-              item && typeof item === "object" &&
-              !Array.isArray(item)
-            )
-          ) {
+          if (value.length && value.some(item =>
+            item && typeof item === "object" && !Array.isArray(item)
+          )) {
             output.push(value);
           }
 
           value.forEach(item =>
             collectProviderArrays(item, output, depth + 1)
           );
-
           return;
         }
 
         if (typeof value !== "object") return;
 
-        const preferredKeys = [
-          "providers",
-          "discos",
-          "electricityProviders",
-          "electricity_providers",
-          "services",
-          "data",
-          "result",
-          "response",
-          "payload"
+        const keys = [
+          "providers", "discos", "electricityProviders",
+          "electricity_providers", "services", "data",
+          "result", "response", "payload"
         ];
 
-        for (const key of preferredKeys) {
+        for (const key of keys) {
           if (key in value) {
-            collectProviderArrays(
-              value[key],
-              output,
-              depth + 1
-            );
+            collectProviderArrays(value[key], output, depth + 1);
           }
         }
       }
@@ -545,6 +466,7 @@
         collectProviderArrays(payload, arrays);
 
         const normalized = [];
+        const seen = new Set();
 
         for (const list of arrays) {
           for (const item of list) {
@@ -573,23 +495,19 @@
             const statusValue =
               item.status ?? item.active ?? item.isActive;
 
-            const isInactive =
+            const inactive =
               statusValue === false ||
               statusValue === 0 ||
               ["inactive", "disabled", "unavailable", "false"]
                 .includes(String(statusValue).toLowerCase());
 
-            if (!name || !slug || isInactive) continue;
+            if (!name || !slug || inactive) continue;
 
             const key = (slug + "|" + name).toLowerCase();
+            if (seen.has(key)) continue;
+            seen.add(key);
 
-            if (normalized.some(p => p.key === key)) continue;
-
-            normalized.push({
-              name,
-              slug,
-              key
-            });
+            normalized.push({ name, slug });
           }
         }
 
@@ -601,14 +519,12 @@
 
         loadingProviders = true;
         providersLoaded = false;
-        reloadButton.disabled = true;
         providerSelect.disabled = true;
         providerSelect.replaceChildren(
           new Option("Loading providers...", "")
         );
         providerStatus.textContent =
-          "Requesting electricity providers...";
-
+          "Loading the provider list automatically...";
         clearResult();
 
         try {
@@ -618,15 +534,11 @@
             providerSelect.replaceChildren(
               new Option("Sign in to load providers", "")
             );
-
             providerStatus.textContent =
-              "Please sign in to your PayHub account, then reload providers.";
-
-            showResult(
-              "You are not signed in. Sign in to PayHub and reopen this page.",
-              "error"
+              "Please sign in, then reopen this page.";
+            throw new Error(
+              "You are not signed in. Sign in to PayHub first."
             );
-            return;
           }
 
           const { data, error } = await client.functions.invoke(
@@ -635,27 +547,20 @@
           );
 
           if (error) {
-            let details = error.message || "Function request failed.";
+            let message = error.message || "Provider request failed.";
 
-            if (error.context) {
-              try {
-                const response = error.context;
-                if (typeof response.json === "function") {
-                  const body = await response.json();
-                  details = getMessage(body, details);
-                }
-              } catch (_) {
-                // Keep the original function error.
+            try {
+              if (error.context?.json) {
+                const body = await error.context.json();
+                message = getMessage(body, message);
               }
-            }
+            } catch (_) {}
 
-            throw new Error(details);
+            throw new Error(message);
           }
 
           if (!data || typeof data !== "object") {
-            throw new Error(
-              "The provider function returned an empty response."
-            );
+            throw new Error("The provider function returned no data.");
           }
 
           if (
@@ -673,70 +578,64 @@
             providerSelect.replaceChildren(
               new Option("No providers returned", "")
             );
-
             providerStatus.textContent =
-              "The function responded, but no usable provider names were found.";
-
-            showResult(
-              "No provider names were found in the response. Check the Supabase function logs and its returned JSON.",
-              "error"
+              "The response did not contain recognizable provider names.";
+            throw new Error(
+              "No usable providers were found. The Supabase function response needs checking."
             );
-            return;
           }
+
+          providers.sort((a, b) => a.name.localeCompare(b.name));
 
           providerSelect.replaceChildren(
             new Option("Select your provider", "")
           );
 
-          providers.sort((a, b) =>
-            a.name.localeCompare(b.name)
-          );
-
           providers.forEach(provider => {
-            const option = new Option(
-              provider.name,
-              provider.slug
-            );
+            const option = new Option(provider.name, provider.slug);
             option.dataset.providerName = provider.name;
             providerSelect.add(option);
           });
 
+          // Select the first provider returned by the normalized list.
+          providerSelect.selectedIndex = 1;
           providersLoaded = true;
           providerSelect.disabled = false;
 
           providerStatus.textContent =
-            providers.length + " provider(s) loaded.";
+            providers.length + " provider(s) loaded. The first is selected automatically.";
 
           showResult(
-            "Electricity providers loaded successfully from the configured function. Choose your provider to test meter validation.",
+            "Provider list loaded. Confirm the selected provider matches your meter before validating.",
             "success"
           );
+
+          console.log("Electricity provider response:", data);
 
         } catch (error) {
           console.error("Provider loading error:", error);
 
-          providerSelect.replaceChildren(
-            new Option("Provider unavailable", "")
-          );
-
-          providerStatus.textContent =
-            "Could not load providers. Use Reload providers to try again.";
+          if (!providersLoaded) {
+            providerSelect.replaceChildren(
+              new Option("Provider unavailable", "")
+            );
+            providerStatus.textContent =
+              "Automatic loading failed. Check the provider function response.";
+          }
 
           showResult(
-            "Provider loading failed: " +
-            (error.message || "Unknown error") +
-            " Check that you are signed in and the Supabase function is deployed.",
+            "Could not load electricity providers: " +
+            (error.message || "Unknown error"),
             "error"
           );
 
         } finally {
           loadingProviders = false;
-          reloadButton.disabled = false;
           providerSelect.disabled = !providersLoaded;
         }
       }
 
-      reloadButton.addEventListener("click", loadProviders);
+      providerSelect.addEventListener("change", clearResult);
 
       form.addEventListener("submit", async event => {
         event.preventDefault();
@@ -744,7 +643,7 @@
 
         if (!providersLoaded || !providerSelect.value) {
           showResult(
-            "Load and select an electricity provider before validating.",
+            "The provider list is not ready. Please reopen the page after checking the provider service.",
             "error"
           );
           return;
@@ -753,8 +652,9 @@
         const meterNumber =
           document.getElementById("meterNumber").value.trim();
 
-        const amount =
-          Number(document.getElementById("amount").value);
+        const amount = Number(
+          document.getElementById("amount").value
+        );
 
         const meterType = document.querySelector(
           'input[name="meterType"]:checked'
@@ -762,17 +662,13 @@
 
         if (!/^[a-zA-Z0-9-]{5,30}$/.test(meterNumber)) {
           showResult(
-            "Enter a valid meter number using 5–30 letters, numbers, or hyphens.",
+            "Enter a meter number containing 5–30 letters, numbers, or hyphens.",
             "error"
           );
           return;
         }
 
-        if (
-          !Number.isFinite(amount) ||
-          amount < 1 ||
-          amount > 1000000
-        ) {
+        if (!Number.isFinite(amount) || amount < 1 || amount > 1000000) {
           showResult(
             "Enter an amount between ₦1 and ₦1,000,000.",
             "error"
@@ -781,7 +677,7 @@
         }
 
         if (!meterType) {
-          showResult("Choose a meter type.", "error");
+          showResult("Select a meter type.", "error");
           return;
         }
 
@@ -792,17 +688,14 @@
           const session = await getSession();
 
           if (!session) {
-            throw new Error(
-              "Your session has expired. Sign in again and retry."
-            );
+            throw new Error("Your session expired. Sign in again.");
           }
 
-          const selectedOption =
+          const option =
             providerSelect.options[providerSelect.selectedIndex];
 
           const providerName =
-            selectedOption.dataset.providerName ||
-            selectedOption.textContent;
+            option.dataset.providerName || option.textContent;
 
           const { data, error } = await client.functions.invoke(
             VALIDATE_FUNCTION,
@@ -823,9 +716,7 @@
                 const body = await error.context.json();
                 message = getMessage(body, message);
               }
-            } catch (_) {
-              // Keep the original error.
-            }
+            } catch (_) {}
 
             throw new Error(message);
           }
@@ -834,46 +725,43 @@
             throw new Error("The validation function returned no usable response.");
           }
 
-          const responseText = JSON.stringify(data).toLowerCase();
+          console.log("Electricity validation response:", data);
 
-          const validationSucceeded =
+          const successful =
             data.paybeta_status === "successful" ||
             data.status === "successful" ||
             data.result?.status === "successful" ||
             data.data?.status === "successful";
 
-          const explicitlyFailed =
+          const failed =
             data.paybeta_status === "failed" ||
             data.status === "failed" ||
-            data.success === false ||
-            responseText.includes('"status":"failed"');
+            data.success === false;
 
-          if (validationSucceeded && !explicitlyFailed) {
+          if (successful && !failed) {
             showResult(
-              "Sandbox validation reported success for " +
-              providerName + ". " +
-              getMessage(data, "Review the returned customer details before proceeding.") +
+              "Sandbox validation reported success for " + providerName +
+              ". " +
+              getMessage(data, "Check any returned customer details.") +
               " No payment was made and no token was issued.",
               "success"
             );
           } else {
             showResult(
-              "The meter was not confirmed as valid. " +
-              getMessage(data, "Review the validation response and Supabase function logs.") +
+              "Meter validation was not confirmed. " +
+              getMessage(data, "Check the validation function response.") +
               " No payment was made.",
               "error"
             );
           }
 
-          console.log("Electricity sandbox validation response:", data);
-
         } catch (error) {
           console.error("Meter validation error:", error);
 
           showResult(
-            "Validation request failed: " +
+            "Validation failed: " +
             (error.message || "Unknown error") +
-            " No payment was made.",
+            ". No payment was made.",
             "error"
           );
 
@@ -883,7 +771,7 @@
         }
       });
 
-      // Automatically request the provider list when the page opens.
+      // Automatically load providers when the page opens.
       loadProviders();
     })();
   </script>
