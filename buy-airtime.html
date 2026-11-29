@@ -3,117 +3,311 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100d18">
+  <meta name="theme-color" content="#0b0912">
   <title>Buy Airtime | Ajoks PayHub</title>
-
   <style>
+    :root {
+      --bg: #0b0912;
+      --panel: #15111e;
+      --panel2: #21182f;
+      --purple: #bd9aff;
+      --silver: #d0cbd9;
+      --muted: #a29aae;
+      --border: #392b4b;
+    }
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
-      padding: 20px;
-      background: #100d18;
-      color: #f5f3fa;
-      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      padding: 16px 12px 35px;
+      background:
+        radial-gradient(ellipse at top, #302044 0, transparent 48%),
+        var(--bg);
+      color: #f8f5ff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Arial, sans-serif;
     }
-
     .container {
-      max-width: 480px;
-      margin: 25px auto;
+      width: min(100%, 560px);
+      margin: auto;
     }
-
-    a { color: #c5a7ff; text-decoration: none; }
-
+    a {
+      color: var(--purple);
+      text-decoration: none;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 4px 0 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .brand-icon {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #8261ad;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #8c61ca, #38204f);
+      font-size: 20px;
+    }
+    .brand small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+    .back {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 12px;
+    }
+    .hero {
+      padding: 23px 20px;
+      border: 1px solid #49345f;
+      border-radius: 23px;
+      background:
+        radial-gradient(circle at 100% 0, #9365bf32, transparent 45%),
+        linear-gradient(140deg, #21162f, #13101b);
+    }
+    .eyebrow {
+      color: var(--purple);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(29px, 7vw, 38px);
+      letter-spacing: -1px;
+    }
+    .hero p {
+      margin: 0;
+      color: #c0b8ce;
+      font-size: 13px;
+      line-height: 1.7;
+    }
     .card {
-      background: #1d1928;
-      border: 1px solid #55436f;
-      border-radius: 18px;
-      padding: 22px;
-      margin-top: 22px;
+      margin-top: 17px;
+      padding: 21px;
+      border: 1px solid var(--border);
+      border-radius: 21px;
+      background: linear-gradient(180deg, #17131f, #100e17);
+      box-shadow: 0 16px 40px #0000001b;
     }
-
-    h1 { color: #c5a7ff; }
-
+    .section-heading {
+      margin: 0 0 5px;
+      font-size: 17px;
+    }
+    .subheading {
+      margin: 0 0 19px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
     label {
       display: block;
-      margin: 17px 0 8px;
+      margin: 19px 0 8px;
+      color: #e9e3f1;
+      font-size: 13px;
+      font-weight: 750;
     }
-
-    input, select, button {
+    input, select {
       width: 100%;
-      padding: 13px;
-      border-radius: 9px;
+      min-height: 51px;
+      padding: 14px;
+      border: 1px solid #493858;
+      border-radius: 12px;
+      outline: none;
+      background: #0d0b14;
+      color: white;
       font-size: 16px;
     }
-
-    input, select {
-      border: 1px solid #76658b;
-      background: #100d18;
+    input:focus, select:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px #bd9aff1b;
+    }
+    select option {
+      background: #17131f;
       color: white;
     }
-
-    button {
-      margin-top: 16px;
-      border: none;
-      background: #9b6dff;
-      color: #100d18;
-      font-weight: bold;
-      cursor: pointer;
+    .provider-status {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 15px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #191421;
+      color: #c5bdd3;
+      font-size: 11px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
     }
-
-    button:disabled {
-      opacity: .6;
+    .status-dot {
+      flex: 0 0 8px;
+      height: 8px;
+      margin-top: 4px;
+      border-radius: 50%;
+      background: #d0b17b;
+    }
+    .status-dot.ok { background: #8fe0b2; }
+    .status-dot.error { background: #ff9eaa; }
+    .summary {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #483459;
+      border-radius: 15px;
+      background: linear-gradient(140deg, #261a35, #17121f);
+    }
+    .summary-title {
+      margin: 0 0 10px;
+      color: #d2baff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      color: #bbb2ca;
+      font-size: 12px;
+    }
+    .summary-row strong {
+      color: white;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+    .summary-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 13px;
+      border-top: 1px solid #493657;
+    }
+    .summary-total span {
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .summary-total strong {
+      color: var(--purple);
+      font-size: 25px;
+      overflow-wrap: anywhere;
+    }
+    .hint {
+      margin: 8px 0 0;
+      color: #938aa0;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    #payButton {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 54px;
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #d6c0ff;
+      border-radius: 14px;
+      background: linear-gradient(110deg, #d0b6ff, #a87ce9);
+      color: #1a1025;
+      font-size: 15px;
+      font-weight: 850;
+      cursor: pointer;
+      transition: filter .2s;
+    }
+    #payButton:not(:disabled):hover {
+      filter: brightness(1.08);
+    }
+    #payButton:disabled {
+      opacity: .5;
       cursor: not-allowed;
     }
-
-    .note {
-      color: #c5c0ce;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    #message, #providers {
+    #message {
+      margin: 15px 0 0;
+      color: #d0c5e1;
+      font-size: 12px;
+      line-height: 1.7;
+      white-space: pre-line;
       overflow-wrap: anywhere;
-      line-height: 1.6;
     }
-
-    .provider {
-      padding: 10px;
-      margin-top: 8px;
-      background: #292136;
-      border-radius: 8px;
-    }
-
     .warning {
-      padding: 12px;
-      border: 1px solid #55436f;
-      border-radius: 10px;
-      background: #211a30;
+      padding: 14px;
+      border: 1px solid #68502f;
+      border-radius: 15px;
+      background: #211a12;
+      color: #cfc1a8;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+    .warning strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #f2d8a0;
+      font-size: 12px;
+    }
+    footer {
+      padding: 22px 10px 0;
+      color: #777083;
+      font-size: 10px;
+      line-height: 1.8;
+      text-align: center;
+    }
+    @media (max-width: 350px) {
+      .card { padding: 15px; }
+      .hero { padding: 20px 16px; }
+      .back { padding: 9px; font-size: 11px; }
     }
   </style>
 </head>
-
 <body>
   <main class="container">
-    <a href="dashboard.html">← Back to Dashboard</a>
-
-    <section class="card">
-      <h1>Buy Airtime</h1>
-      <p>Check supported Nigerian airtime networks.</p>
-
-      <button id="loadProviders" type="button">
-        Check Airtime Providers
-      </button>
-
-      <div id="message" role="status" aria-live="polite"></div>
-      <div id="providers"></div>
+    <header class="topbar">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-icon">P</span>
+        <span>
+          Ajoks PayHub
+          <small>DIGITAL SERVICES</small>
+        </span>
+      </a>
+      <a class="back" href="dashboard.html">← Dashboard</a>
+    </header>
+    <section class="hero">
+      <span class="eyebrow">Stay connected</span>
+      <h1>Buy Airtime<span style="color:#bd9aff">.</span></h1>
+      <p>
+        Recharge a Nigerian mobile number. Choose a network,
+        enter the amount and review your order.
+      </p>
     </section>
-
     <section class="card">
-      <h2>Airtime Details</h2>
-
+      <h2 class="section-heading">Airtime details</h2>
+      <p class="subheading">
+        Enter the recipient and amount carefully before continuing.
+      </p>
       <form id="airtimeForm">
-        <label for="network">Select Network</label>
+        <label for="network">Mobile network</label>
         <select id="network" required>
           <option value="">Choose network</option>
           <option value="MTN">MTN</option>
@@ -121,171 +315,239 @@
           <option value="Glo">Glo</option>
           <option value="9mobile">9mobile</option>
         </select>
-
-        <label for="phone">Recipient Phone Number</label>
+        <div class="provider-status" aria-live="polite">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="providerMessage">
+            Checking supported airtime providers…
+          </span>
+        </div>
+        <label for="phone">Recipient phone number</label>
         <input
           id="phone"
           type="tel"
           inputmode="numeric"
-          autocomplete="tel"
+          autocomplete="tel-national"
           placeholder="08012345678"
           pattern="[0-9]{11}"
           maxlength="11"
           required
         >
-
-        <label for="amount">Amount (₦)</label>
+        <p class="hint">Enter an 11-digit Nigerian phone number.</p>
+        <label for="amount">Airtime amount (₦)</label>
         <input
           id="amount"
           type="number"
           min="50"
           max="50000"
           step="1"
+          inputmode="numeric"
           placeholder="Enter amount"
           required
         >
-
-        <button type="submit">Validate Details</button>
-        <p id="validation" role="status" aria-live="polite"></p>
+        <p class="hint">Minimum ₦50 · Maximum ₦50,000</p>
+        <div class="summary" aria-live="polite">
+          <p class="summary-title">Order summary</p>
+          <div class="summary-row">
+            <span>Network</span>
+            <strong id="summaryNetwork">Not selected</strong>
+          </div>
+          <div class="summary-row">
+            <span>Recipient</span>
+            <strong id="summaryPhone">Not entered</strong>
+          </div>
+          <div class="summary-total">
+            <span>Airtime amount</span>
+            <strong id="summaryAmount">₦0</strong>
+          </div>
+        </div>
+        <button id="payButton" type="submit" disabled>
+          Pay
+        </button>
+        <p id="message" role="status" aria-live="polite"></p>
       </form>
     </section>
-
     <section class="card">
-      <p class="note warning">
-        Sandbox testing only. Validating details does not place an
-        order. No payment, wallet debit, or airtime delivery will occur.
-      </p>
+      <div class="warning">
+        <strong>⚠ Sandbox testing only</strong>
+        The current setup checks provider availability and validates
+        the form. It does not yet submit an airtime purchase or charge
+        a customer. The Pay button will not claim a purchase succeeded.
+        A verified backend purchase function and secure live checkout
+        must be connected before accepting real orders.
+      </div>
     </section>
+    <footer>
+      Ajoks PayHub · Airtime services<br>
+      Secure live payments are not enabled on this page yet.
+    </footer>
   </main>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
   <script>
-    (function () {
-      const SUPABASE_URL =
-        "https://rsrpxgmpcypyybzdidbj.supabase.co";
-
-      const SUPABASE_KEY =
-        "sb_publishable_5RNJKNpdSEVibrtyrTwK0A_k3Zfid3O";
-
-      const db = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_KEY
-      );
-
-      const loadButton = document.getElementById("loadProviders");
-      const message = document.getElementById("message");
-      const providersBox = document.getElementById("providers");
-      const validation = document.getElementById("validation");
-
-      loadButton.addEventListener("click", async function () {
-        loadButton.disabled = true;
-        loadButton.textContent = "Checking...";
-        message.textContent = "Connecting to the sandbox...";
-        providersBox.replaceChildren();
-
-        try {
-          const { data: sessionResult, error: sessionError } =
-            await db.auth.getSession();
-
-          if (sessionError) throw sessionError;
-
-          if (!sessionResult.session) {
-            message.textContent =
-              "Please sign in to Ajoks PayHub, then try again.";
-            return;
-          }
-
-          const { data, error } = await db.functions.invoke(
-            "paybeta-sandbox-check",
-            { body: { check: "airtime_providers" } }
-          );
-
-          if (error) {
-            throw new Error(
-              error.message || "Could not check airtime providers."
-            );
-          }
-
-          if (
-            !data ||
-            data.paybeta_status !== "successful" ||
-            !Array.isArray(data.providers)
-          ) {
-            throw new Error(
-              data && data.error
-                ? data.error
-                : "The provider response was not successful."
-            );
-          }
-
-          message.textContent =
-            "Sandbox check successful. Providers returned: " +
-            data.provider_count_returned;
-
-          data.providers.forEach(function (provider) {
-            const item = document.createElement("div");
-            item.className = "provider";
-
-            const name = document.createElement("strong");
-            name.textContent = provider.name || "Unknown provider";
-            item.appendChild(name);
-
-            if (provider.category) {
-              const category = document.createElement("div");
-              category.textContent = "Category: " + provider.category;
-              item.appendChild(category);
-            }
-
-            providersBox.appendChild(item);
-          });
-
-          const note = document.createElement("p");
-          note.className = "note";
-          note.textContent =
-            "Read-only check. No airtime was purchased.";
-          providersBox.appendChild(note);
-
-        } catch (error) {
-          console.error("Airtime provider check failed:", error);
-          message.textContent =
-            error.message || "Check failed. Please try again.";
-        } finally {
-          loadButton.disabled = false;
-          loadButton.textContent = "Check Airtime Providers";
-        }
+  (function () {
+    "use strict";
+    const SUPABASE_URL =
+      "https://rsrpxgmpcypyybzdidbj.supabase.co";
+    const SUPABASE_KEY =
+      "sb_publishable_5RNJKNpdSEVibrtyrTwK0A_k3Zfid3O";
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+    const form = document.getElementById("airtimeForm");
+    const network = document.getElementById("network");
+    const phone = document.getElementById("phone");
+    const amount = document.getElementById("amount");
+    const payButton = document.getElementById("payButton");
+    const message = document.getElementById("message");
+    const providerMessage = document.getElementById("providerMessage");
+    const statusDot = document.getElementById("statusDot");
+    const summaryNetwork = document.getElementById("summaryNetwork");
+    const summaryPhone = document.getElementById("summaryPhone");
+    const summaryAmount = document.getElementById("summaryAmount");
+    let providerCheckComplete = false;
+    let providerCheckSuccessful = false;
+    let submitting = false;
+    function formatNaira(value) {
+      return "₦" + Number(value || 0).toLocaleString("en-NG", {
+        maximumFractionDigits: 2
       });
-
-      document.getElementById("airtimeForm").addEventListener(
-        "submit",
-        function (event) {
-          event.preventDefault();
-
-          const network = document.getElementById("network").value;
-          const phone = document.getElementById("phone").value.trim();
-          const amount = Number(
-            document.getElementById("amount").value
+    }
+    function updateSummary() {
+      summaryNetwork.textContent = network.value || "Not selected";
+      summaryPhone.textContent = phone.value || "Not entered";
+      const numericAmount = Number(amount.value);
+      summaryAmount.textContent =
+        amount.value && Number.isFinite(numericAmount) &&
+        numericAmount >= 0
+          ? formatNaira(numericAmount)
+          : "₦0";
+      payButton.disabled =
+        !providerCheckSuccessful ||
+        !network.value ||
+        !/^[0-9]{11}$/.test(phone.value) ||
+        !Number.isInteger(numericAmount) ||
+        numericAmount < 50 ||
+        numericAmount > 50000 ||
+        submitting;
+    }
+    async function checkProviders() {
+      providerCheckComplete = false;
+      providerCheckSuccessful = false;
+      statusDot.className = "status-dot";
+      providerMessage.textContent =
+        "Checking supported airtime providers…";
+      payButton.disabled = true;
+      try {
+        const { data: sessionResult, error: sessionError } =
+          await db.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionResult.session) {
+          throw new Error(
+            "Please sign in to Ajoks PayHub before continuing."
           );
-
-          if (
-            !network ||
-            !/^[0-9]{11}$/.test(phone) ||
-            !Number.isInteger(amount) ||
-            amount < 50 ||
-            amount > 50000
-          ) {
-            validation.textContent =
-              "Check the network, 11-digit phone number, and amount.";
-            return;
-          }
-
-          validation.textContent =
-            "Details validated for " + network +
-            ", " + phone + ", ₦" + amount.toLocaleString("en-NG") +
-            ". No order or purchase was made.";
         }
+        const { data, error } = await db.functions.invoke(
+          "paybeta-sandbox-check",
+          {
+            body: { check: "airtime_providers" }
+          }
+        );
+        if (error) {
+          throw new Error(
+            error.message || "Could not check airtime providers."
+          );
+        }
+        if (
+          !data ||
+          data.paybeta_status !== "successful" ||
+          !Array.isArray(data.providers)
+        ) {
+          throw new Error(
+            data && data.error
+              ? data.error
+              : "The provider response was not successful."
+          );
+        }
+        providerCheckComplete = true;
+        providerCheckSuccessful = true;
+        statusDot.className = "status-dot ok";
+        providerMessage.textContent =
+          "Provider check successful. " +
+          data.provider_count_returned +
+          " provider entries returned. This is not a purchase.";
+      } catch (error) {
+        console.error("Airtime provider check failed:", error);
+        providerCheckComplete = true;
+        providerCheckSuccessful = false;
+        statusDot.className = "status-dot error";
+        providerMessage.textContent =
+          error.message || "Provider check failed. Please refresh and retry.";
+      }
+      updateSummary();
+    }
+    phone.addEventListener("input", function () {
+      phone.value = phone.value.replace(/\D/g, "").slice(0, 11);
+      updateSummary();
+    });
+    network.addEventListener("change", updateSummary);
+    amount.addEventListener("input", updateSummary);
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (submitting) return;
+      if (!providerCheckComplete || !providerCheckSuccessful) {
+        message.textContent =
+          "The provider check must succeed before continuing.";
+        return;
+      }
+      const recipient = phone.value.trim();
+      const numericAmount = Number(amount.value);
+      if (!network.value ||
+          !/^[0-9]{11}$/.test(recipient) ||
+          !Number.isInteger(numericAmount) ||
+          numericAmount < 50 ||
+          numericAmount > 50000) {
+        message.textContent =
+          "Check the network, 11-digit phone number, and amount.";
+        updateSummary();
+        return;
+      }
+      const confirmed = window.confirm(
+        "AIRTIME CHECKOUT IS NOT LIVE YET\n\n" +
+        "Network: " + network.value + "\n" +
+        "Recipient: " + recipient + "\n" +
+        "Amount: " + formatNaira(numericAmount) + "\n\n" +
+        "No purchase function is connected to this page yet. " +
+        "Continue to confirm your details only?"
       );
-    })();
+      if (!confirmed) return;
+      submitting = true;
+      payButton.textContent = "Checking details…";
+      updateSummary();
+      try {
+        const { data: sessionResult, error: sessionError } =
+          await db.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionResult.session) {
+          throw new Error(
+            "Your session has expired. Please sign in again."
+          );
+        }
+        message.textContent =
+          "Details confirmed for " + network.value + ", " +
+          recipient + ", " + formatNaira(numericAmount) +
+          ".\nNo airtime order was submitted. No payment or wallet debit occurred.";
+      } catch (error) {
+        message.textContent =
+          error.message || "Unable to confirm details.";
+      } finally {
+        submitting = false;
+        payButton.textContent = "Pay";
+        updateSummary();
+      }
+    });
+    checkProviders();
+    updateSummary();
+  })();
   </script>
 </body>
 </html>
