@@ -3,15 +3,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080f1d">
   <title>My Profile | Ajoks PayHub</title>
+
   <style>
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding-bottom: 95px;
+      padding-bottom: 100px;
       background: #080f1d;
       color: #f3f6fc;
       font-family: Arial, sans-serif;
@@ -23,10 +24,7 @@
       padding: 24px 17px;
     }
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+    a { text-decoration: none; color: inherit; }
 
     h1 { margin-top: 28px; }
 
@@ -34,7 +32,7 @@
 
     .profile-card, .menu {
       background: #0e192a;
-      border: 1px solid #20314e;
+      border: 1px solid #342b42;
       border-radius: 20px;
       padding: 22px;
       margin-top: 22px;
@@ -44,7 +42,7 @@
       width: 76px;
       height: 76px;
       border-radius: 50%;
-      background: #2448b5;
+      background: #55358b;
       display: grid;
       place-items: center;
       font-size: 32px;
@@ -56,7 +54,8 @@
 
     .detail {
       padding: 15px 0;
-      border-bottom: 1px solid #20314e;
+      border-bottom: 1px solid #342b42;
+      overflow-wrap: anywhere;
     }
 
     .detail:last-child { border-bottom: none; }
@@ -71,15 +70,12 @@
     .menu a {
       display: block;
       padding: 16px 0;
-      border-bottom: 1px solid #20314e;
+      border-bottom: 1px solid #342b42;
     }
 
     .menu a:last-child { border-bottom: none; }
 
-    .arrow {
-      float: right;
-      color: #3475ff;
-    }
+    .arrow { float: right; color: #d4c0ff; }
 
     .button {
       width: 100%;
@@ -87,7 +83,7 @@
       padding: 14px;
       border: 0;
       border-radius: 12px;
-      background: #2864f0;
+      background: #7551a6;
       color: white;
       font-size: 16px;
       font-weight: bold;
@@ -98,32 +94,40 @@
       bottom: 0;
       left: 0;
       right: 0;
+      z-index: 20;
       display: flex;
       justify-content: space-around;
-      background: #0e192a;
-      border-top: 1px solid #20314e;
-      padding: 12px 4px calc(12px + env(safe-area-inset-bottom));
+      align-items: center;
+      background: #111016;
+      border-top: 1px solid #342b42;
+      padding: 10px 4px;
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
     }
 
     .nav-item {
       flex: 1;
+      min-width: 0;
       text-align: center;
-      color: #65758e;
-      font-size: 12px;
+      color: #c5c5d0;
+      font-size: 11px;
+      padding: 5px 2px;
     }
 
     .nav-item span {
       display: block;
-      font-size: 22px;
-      margin-bottom: 6px;
+      font-size: 21px;
+      margin-bottom: 5px;
     }
 
-    .nav-item.active { color: #3475ff; }
+    .nav-item.active { color: #d4c0ff; }
   </style>
 </head>
+
 <body>
   <main class="page">
-    <a href="dashboard.html" style="color:#a8c5ff">← Back to Dashboard</a>
+    <a href="dashboard.html" style="color:#d4c0ff">
+      ← Back to Dashboard
+    </a>
 
     <h1>My Profile</h1>
     <p class="muted">Manage your Ajoks PayHub account.</p>
@@ -145,29 +149,45 @@
     </section>
 
     <section class="menu">
-      <a href="fund-wallet.html">My Wallet <span class="arrow">›</span></a>
-      <a href="transactions.html">Transaction History <span class="arrow">›</span></a>
-      <a href="orders.html">My Orders <span class="arrow">›</span></a>
-      <a href="reset-password.html">Change Password <span class="arrow">›</span></a>
+      <a href="fund-wallet.html">
+        My Wallet <span class="arrow">›</span>
+      </a>
+      <a href="transactions.html">
+        Transaction History <span class="arrow">›</span>
+      </a>
+      <a href="orders.html">
+        My Orders <span class="arrow">›</span>
+      </a>
+      <a href="reset-password.html">
+        Change Password <span class="arrow">›</span>
+      </a>
     </section>
 
     <button class="button" id="logoutButton">Log Out</button>
     <p class="muted" id="message" role="status"></p>
   </main>
 
-  <nav class="bottom-nav">
-    <a class="nav-item" href="dashboard.html"><span>⌂</span>Home</a>
-    <a class="nav-item" href="buy-data.html"><span>▯</span>Numbers</a>
-    <a class="nav-item" href="subscriptions.html"><span>↗</span>Boost</a>
-    <a class="nav-item" href="fund-wallet.html"><span>▤</span>Wallet</a>
-    <a class="nav-item active" href="profile.html"><span>♙</span>Profile</a>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a class="nav-item" href="dashboard.html">
+      <span>⌂</span>Home
+    </a>
+    <a class="nav-item" href="fund-wallet.html">
+      <span>＋</span>Fund
+    </a>
+    <a class="nav-item" href="orders.html">
+      <span>▣</span>Orders
+    </a>
+    <a class="nav-item active" href="profile.html" aria-current="page">
+      <span>♙</span>Profile
+    </a>
   </nav>
 
   <script>
-    document.getElementById("logoutButton").addEventListener("click", function() {
-      document.getElementById("message").textContent =
-        "Logout is not connected yet. Connect your authentication system before enabling logout.";
-    });
+    document.getElementById("logoutButton")
+      .addEventListener("click", function() {
+        document.getElementById("message").textContent =
+          "Logout is not connected yet. Connect your authentication system before enabling logout.";
+      });
   </script>
 </body>
 </html>
