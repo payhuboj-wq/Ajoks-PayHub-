@@ -2,453 +2,790 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080f1d">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0912">
+  <meta name="description" content="Choose a cable TV subscription on Ajoks PayHub.">
   <title>Cable TV | Ajoks PayHub</title>
   <style>
+    :root {
+      --bg: #0b0912;
+      --surface: #14111e;
+      --purple: #b994ff;
+      --purple-light: #d7c2ff;
+      --silver: #c7c4d2;
+      --muted: #9993aa;
+      --border: #302640;
+      --success: #8fe0b2;
+      --danger: #ff9eaa;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px;
-      background: #080f1d;
-      color: #f1f5f9;
-      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -15%, #33214e 0, transparent 50%),
+        var(--bg);
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    main {
-      max-width: 520px;
-      margin: 25px auto;
-      padding: 22px;
-      background: #111c2e;
-      border: 1px solid #334155;
-      border-radius: 16px;
+    button, input, select { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .page {
+      width: min(100% - 28px, 620px);
+      margin: auto;
+      padding: 16px 0 40px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #8e6bc4;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #8b5bd2, #35204e);
+      font-size: 20px;
+    }
+    .brand-name { font-size: 15px; }
+    .brand-subtitle {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .back-link {
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--silver);
+      font-size: 12px;
+    }
+    .hero {
+      padding: 24px 20px;
+      border: 1px solid #4a3567;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 100% 0%, #7950a342, transparent 42%),
+        linear-gradient(135deg, #21162f, #12101b 75%);
+    }
+    .eyebrow {
+      color: var(--purple-light);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
     h1 {
-      color: #c4b5fd;
-      font-size: 25px;
+      margin: 13px 0 8px;
+      font-size: clamp(29px, 7vw, 38px);
+      line-height: 1.1;
+      letter-spacing: -1px;
     }
-    p {
-      color: #cbd5e1;
-      line-height: 1.5;
+    .hero p {
+      margin: 0;
+      color: #bcb5ca;
+      font-size: 13px;
+      line-height: 1.7;
     }
-    label {
+    .checkout-card {
+      margin-top: 18px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 21px;
+      background: linear-gradient(180deg, #17131f, #100e17);
+    }
+    .section-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+    .section-subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .field-label {
       display: block;
-      margin-top: 18px;
-      margin-bottom: 7px;
-      font-weight: bold;
+      margin: 19px 0 9px;
+      color: #e8e3ef;
+      font-size: 13px;
+      font-weight: 750;
     }
-    input, select, button {
+    select, input {
+      display: block;
       width: 100%;
-      padding: 13px;
-      border-radius: 9px;
-      font-size: 16px;
+      min-height: 51px;
+      padding: 14px;
+      border: 1px solid #40344f;
+      border-radius: 12px;
+      outline: none;
+      background: #0d0b14;
+      color: #fff;
+      font-size: 15px;
     }
-    input, select {
-      background: #080f1d;
-      color: white;
-      border: 1px solid #475569;
+    select:focus, input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px #b994ff1c;
     }
-    button {
-      margin-top: 18px;
-      border: 0;
-      background: #8b5cf6;
+    select option {
+      background: #17131f;
       color: white;
-      font-weight: bold;
+    }
+    .plan-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 25px 0 12px;
+    }
+    .plan-heading .field-label { margin: 0; }
+    .live-tag {
+      padding: 6px 8px;
+      border: 1px solid #354536;
+      border-radius: 20px;
+      color: #b7eac7;
+      background: #17221a;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    #plans {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .plan-option {
+      display: block;
+      min-width: 0;
       cursor: pointer;
     }
-    button:disabled {
-      opacity: 0.55;
+    .plan-option input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      min-height: 1px;
+      opacity: 0;
+    }
+    .plan-card {
+      display: flex;
+      min-height: 110px;
+      flex-direction: column;
+      padding: 13px;
+      border: 1px solid #393044;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #17131f, #100e17);
+    }
+    .plan-option input:checked + .plan-card {
+      border: 1.5px solid var(--purple);
+      background: #251a35;
+      box-shadow: inset 0 0 0 1px #b994ff17;
+    }
+    .plan-option input:checked + .plan-card::after {
+      content: "✓ Selected";
+      margin-top: 8px;
+      color: var(--purple-light);
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .plan-description {
+      color: #f4effc;
+      font-size: 13px;
+      font-weight: 750;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    .plan-price {
+      margin-top: auto;
+      padding-top: 12px;
+      color: var(--purple-light);
+      font-size: 18px;
+      font-weight: 850;
+      overflow-wrap: anywhere;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 22px 14px;
+      border: 1px dashed #453653;
+      border-radius: 13px;
+      color: #b9b1c8;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .summary {
+      margin-top: 19px;
+      padding: 16px;
+      border: 1px solid #453356;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #241a32, #17121f);
+    }
+    .summary-title {
+      margin: 0 0 12px;
+      color: #d5c5f1;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      color: #bdb5ca;
+      font-size: 12px;
+    }
+    .summary-line strong {
+      max-width: 65%;
+      color: #f7f3ff;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+    .summary-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 13px;
+      border-top: 1px solid #493657;
+    }
+    .summary-total span {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .summary-total strong {
+      color: var(--purple-light);
+      font-size: 24px;
+      overflow-wrap: anywhere;
+    }
+    .hint {
+      margin: 8px 0 0;
+      color: #92899f;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    #payButton {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 54px;
+      margin-top: 21px;
+      padding: 15px;
+      border: 1px solid #d0b9ff;
+      border-radius: 14px;
+      background: linear-gradient(110deg, #c8aaff, #a77be9);
+      color: #1b1028;
+      font-size: 14px;
+      font-weight: 850;
+      cursor: pointer;
+    }
+    #payButton:disabled {
+      opacity: .48;
       cursor: not-allowed;
     }
-    #status, #validationResult {
-      margin-top: 16px;
-      padding: 12px;
-      border-radius: 8px;
-      background: #080f1d;
+    #message {
+      min-height: 20px;
+      margin: 14px 0 0;
+      color: #c5b9d7;
+      font-size: 12px;
+      line-height: 1.7;
+      white-space: pre-line;
       overflow-wrap: anywhere;
-      white-space: pre-wrap;
     }
-    #purchase {
-      background: #0f766e;
+    .sandbox-banner {
+      margin-top: 17px;
+      padding: 15px;
+      border: 1px solid #65502e;
+      border-radius: 15px;
+      background: #211b12;
     }
-    .note {
-      margin-top: 18px;
-      font-size: 13px;
-      color: #cbd5e1;
+    .sandbox-banner strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #f2d8a0;
+      font-size: 12px;
     }
-    a { color: #c4b5fd; }
+    .sandbox-banner p {
+      margin: 0;
+      color: #c3b8a2;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+    .footer {
+      padding: 22px 8px 0;
+      color: #777083;
+      font-size: 10px;
+      line-height: 1.8;
+      text-align: center;
+    }
+    @media (max-width: 350px) {
+      .checkout-card { padding: 14px; }
+      #plans { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-<main>
-  <h1>Cable TV Subscription</h1>
-  <p>
-    Choose your provider, load packages and validate your decoder
-    account before testing a sandbox purchase.
-  </p>
-  <label for="provider">Cable TV Provider</label>
-  <select id="provider">
-    <option value="dstv">DStv</option>
-    <option value="gotv">GOtv</option>
-    <option value="startimes">StarTimes</option>
-  </select>
-  <label for="smartcard">Smartcard / Decoder Number</label>
-  <input
-    id="smartcard"
-    type="text"
-    inputmode="numeric"
-    autocomplete="off"
-    minlength="5"
-    maxlength="20"
-    pattern="[0-9]{5,20}"
-    placeholder="Enter decoder number"
-  >
-  <button id="loadPackages" type="button">
-    Load Packages
-  </button>
-  <label for="package">Choose Package</label>
-  <select id="package" disabled>
-    <option value="">Load packages first</option>
-  </select>
-  <label for="amount">Package Price (Sandbox)</label>
-  <input
-    id="amount"
-    type="text"
-    readonly
-    placeholder="Select a package"
-  >
-  <button id="validate" type="button">
-    Validate Account
-  </button>
-  <button id="purchase" type="button" disabled>
-    Test Cable Purchase (Sandbox)
-  </button>
-  <div id="status" role="status" aria-live="polite">
-    Ready for sandbox testing. No purchase has been made.
-  </div>
-  <div id="validationResult" role="status" aria-live="polite">
-    Account validation result will appear here.
-  </div>
-  <p class="note">
-    SANDBOX ONLY. This test does not debit a PayHub customer wallet
-    or create a PayHub order. A successful sandbox response does not
-    mean a live subscription was activated.
-  </p>
-  <p><a href="dashboard.html">Back to Dashboard</a></p>
-</main>
-<script type="module">
-  import { createClient } from
-    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-  const SUPABASE_URL =
-    "https://rsrpxgmpcypyybzdidbj.supabase.co";
-  const SUPABASE_KEY =
-    "sb_publishable_5RNJKNpdSEVibrtyrTwK0A_k3Zfid3O";
-  const db = createClient(SUPABASE_URL, SUPABASE_KEY);
-  const provider = document.getElementById("provider");
-  const smartcard = document.getElementById("smartcard");
-  const packageSelect = document.getElementById("package");
-  const amount = document.getElementById("amount");
-  const status = document.getElementById("status");
-  const result = document.getElementById("validationResult");
-  const loadButton = document.getElementById("loadPackages");
-  const validateButton = document.getElementById("validate");
-  const purchaseButton = document.getElementById("purchase");
-  let validatedCustomerName = "";
-  let validatedSmartcard = "";
-  let validatedProvider = "";
-  let validationInProgress = false;
-  let purchaseInProgress = false;
-  function hasMatchingValidation() {
-    return Boolean(validatedCustomerName) &&
-      smartcard.value.trim() === validatedSmartcard &&
-      provider.value === validatedProvider;
-  }
-  function resetValidation(message) {
-    validatedCustomerName = "";
-    validatedSmartcard = "";
-    validatedProvider = "";
-    purchaseButton.disabled = true;
-    if (message) {
-      result.textContent = message;
-    }
-  }
-  function updatePurchaseButton() {
-    purchaseButton.disabled =
-      !hasMatchingValidation() ||
-      !packageSelect.value ||
-      validationInProgress ||
-      purchaseInProgress;
-  }
-  function resetPackages() {
-    packageSelect.innerHTML =
-      '<option value="">Load packages first</option>';
-    packageSelect.disabled = true;
-    amount.value = "";
-    resetValidation(
-      "Validate the decoder account before testing a purchase."
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-mark">P</span>
+        <span>
+          <span class="brand-name">Ajoks PayHub</span>
+          <span class="brand-subtitle">Digital services</span>
+        </span>
+      </a>
+      <a class="back-link" href="dashboard.html">← Dashboard</a>
+    </header>
+    <section class="hero">
+      <span class="eyebrow">Cable television</span>
+      <h1>Cable TV<span style="color:#c7a7ff">.</span></h1>
+      <p>
+        Select your television provider, choose a subscription package
+        and enter your decoder number.
+      </p>
+    </section>
+    <section class="checkout-card">
+      <h2 class="section-title">Your cable subscription</h2>
+      <p class="section-subtitle">
+        Available packages load automatically from the Paybeta
+        sandbox when this page opens or you change providers.
+      </p>
+      <form id="cableForm">
+        <label class="field-label" for="service">TV provider</label>
+        <select id="service" required>
+          <option value="dstv">DStv</option>
+          <option value="gotv">GOtv</option>
+          <option value="startimes">StarTimes</option>
+        </select>
+        <div class="plan-heading">
+          <label class="field-label" for="service">Subscription package</label>
+          <span class="live-tag">Supplier packages</span>
+        </div>
+        <div id="plans" aria-live="polite">
+          <div class="empty-state">Loading available packages…</div>
+        </div>
+        <div class="summary" aria-live="polite">
+          <p class="summary-title">Order summary</p>
+          <div class="summary-line">
+            <span>Provider</span>
+            <strong id="summaryProvider">DStv</strong>
+          </div>
+          <div class="summary-line">
+            <span>Package</span>
+            <strong id="summaryPackage">Loading packages…</strong>
+          </div>
+          <div class="summary-total">
+            <span>Supplier price</span>
+            <strong id="summaryPrice">—</strong>
+          </div>
+        </div>
+        <label class="field-label" for="smartCardNumber">
+          Decoder / smartcard number
+        </label>
+        <input
+          id="smartCardNumber"
+          type="tel"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="Enter decoder number"
+          pattern="[0-9]{5,20}"
+          maxlength="20"
+          required
+        >
+        <p class="hint">
+          Enter the decoder number associated with the selected provider.
+          Validation happens automatically when you test the service.
+        </p>
+        <button id="payButton" type="submit" disabled>
+          Test Cable Service
+        </button>
+        <p id="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <aside class="sandbox-banner">
+      <strong>Sandbox mode — testing only</strong>
+      <p>
+        This page uses Paybeta sandbox functions. It does not collect
+        live payment, debit a PayHub wallet, or guarantee an actual
+        subscription. Live customer purchases require a separately
+        configured secure payment and fulfilment flow.
+      </p>
+    </aside>
+    <footer class="footer">
+      Ajoks PayHub · Cable TV services<br>
+      Package availability and prices depend on the supplier response.
+    </footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  (function () {
+    "use strict";
+    const SUPABASE_URL =
+      "https://rsrpxgmpcypyybzdidbj.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_5RNJKNpdSEVibrtyrTwK0A_k3Zfid3O";
+    const client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
     );
-  }
-  provider.addEventListener("change", () => {
-    resetPackages();
-  });
-  smartcard.addEventListener("input", () => {
-    resetValidation(
-      "Decoder number changed. Validate the new number before testing a purchase."
-    );
-  });
-  // Selecting a package does not clear matching validation.
-  packageSelect.addEventListener("change", () => {
-    const selected = packageSelect.selectedOptions[0];
-    amount.value = selected?.dataset.price
-      ? `₦${selected.dataset.price}`
-      : "";
-    if (hasMatchingValidation()) {
-      result.textContent =
-        "Decoder validation is still valid for this provider " +
-        "and number. You can continue with the sandbox test.";
-    } else {
-      result.textContent =
-        "Validate the decoder account before testing a purchase.";
+    const form = document.getElementById("cableForm");
+    const service = document.getElementById("service");
+    const smartCardNumber = document.getElementById("smartCardNumber");
+    const plans = document.getElementById("plans");
+    const payButton = document.getElementById("payButton");
+    const message = document.getElementById("message");
+    const summaryProvider = document.getElementById("summaryProvider");
+    const summaryPackage = document.getElementById("summaryPackage");
+    const summaryPrice = document.getElementById("summaryPrice");
+    let availablePackages = [];
+    let loading = false;
+    let purchasing = false;
+    let loadVersion = 0;
+    function providerName(value) {
+      const names = {
+        dstv: "DStv",
+        gotv: "GOtv",
+        startimes: "StarTimes"
+      };
+      return names[value] || value;
     }
-    updatePurchaseButton();
-  });
-  loadButton.addEventListener("click", async () => {
-    loadButton.disabled = true;
-    status.textContent =
-      "Loading packages from Paybeta Sandbox...";
-    resetPackages();
-    try {
-      const { data, error } = await db.functions.invoke(
-        "paybeta-cable-bouquet-sandbox-check",
-        {
-          body: {
-            service: provider.value
-          }
-        }
-      );
-      if (error) throw error;
-      if (
-        !data ||
-        data.paybeta_status !== "successful" ||
-        !Array.isArray(data.packages)
-      ) {
-        throw new Error(
-          data?.message || "Could not load packages."
-        );
+    function formatPrice(value) {
+      if (value === null || value === undefined || value === "") {
+        return "Price unavailable";
       }
-      packageSelect.innerHTML =
-        '<option value="">Choose a package</option>';
-      data.packages.forEach(item => {
-        if (
-          item.code == null ||
-          !item.description ||
-          item.price == null
-        ) {
-          return;
-        }
-        const option = document.createElement("option");
-        option.value = String(item.code);
-        option.textContent =
-          `${item.description} — ₦${item.price}`;
-        option.dataset.price = String(item.price);
-        packageSelect.appendChild(option);
+      const amount = Number(value);
+      if (!Number.isFinite(amount) || amount < 0) {
+        return "Price unavailable";
+      }
+      return "₦" + amount.toLocaleString("en-NG", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
       });
-      packageSelect.disabled =
-        packageSelect.options.length <= 1;
-      status.textContent =
-        `Loaded ${packageSelect.options.length - 1} packages from Sandbox. ` +
-        "No purchase has been made.";
-      if (packageSelect.disabled) {
-        status.textContent +=
-          " No usable packages were returned.";
-      }
-    } catch (error) {
-      packageSelect.innerHTML =
-        '<option value="">Could not load packages</option>';
-      packageSelect.disabled = true;
-      status.textContent =
-        `Package error: ${error.message || "Please try again."}`;
-    } finally {
-      loadButton.disabled = false;
-      updatePurchaseButton();
     }
-  });
-  validateButton.addEventListener("click", async () => {
-    const number = smartcard.value.trim();
-    resetValidation(
-      "Validating account with Paybeta Sandbox..."
-    );
-    if (!/^[0-9]{5,20}$/.test(number)) {
-      result.textContent =
-        "Enter a decoder number containing 5–20 digits.";
-      return;
+    function showMessage(text) {
+      message.textContent = text;
     }
-    if (!packageSelect.value) {
-      result.textContent =
-        "Load packages and choose a package first.";
-      return;
-    }
-    validationInProgress = true;
-    validateButton.disabled = true;
-    updatePurchaseButton();
-    try {
-      const { data, error } = await db.functions.invoke(
-        "paybeta-cable-validate-sandbox-check",
-        {
-          body: {
-            service: provider.value,
-            smartCardNumber: number
-          }
-        }
+    function selectedPackage() {
+      const selected = form.querySelector(
+        'input[name="cablePackage"]:checked'
       );
-      if (error) throw error;
-      if (!data) {
-        throw new Error("No response from the validation function.");
-      }
-      if (
-        data.paybeta_status === "successful" &&
-        data.upstream_status === 200
-      ) {
-        const customerName =
-          String(data.customerName || "").trim();
-        if (!customerName) {
-          resetValidation(
-            "Paybeta did not return a customer name. " +
-            "The purchase test remains disabled."
-          );
-          return;
-        }
-        validatedCustomerName = customerName;
-        validatedSmartcard = number;
-        validatedProvider = provider.value;
-        result.textContent =
-          "Sandbox validation response: Successful\n" +
-          `Provider: ${provider.value.toUpperCase()}\n` +
-          `Decoder number: ${number}\n` +
-          `Customer name: ${customerName}\n\n` +
-          "Validation only. No subscription has been purchased.";
+      if (!selected) return null;
+      return availablePackages.find(function (item) {
+        return item.code === selected.value;
+      }) || null;
+    }
+    function updateSummary() {
+      const item = selectedPackage();
+      summaryProvider.textContent = providerName(service.value);
+      if (!item) {
+        summaryPackage.textContent = loading
+          ? "Loading packages…"
+          : "Choose a package";
+        summaryPrice.textContent = "—";
       } else {
-        resetValidation(
-          "Validation was not confirmed.\n" +
-          `${data.message || "Check the provider and decoder number."}\n` +
-          "No purchase was made."
-        );
+        summaryPackage.textContent = item.description;
+        summaryPrice.textContent = formatPrice(item.price);
       }
-    } catch (error) {
-      resetValidation(
-        `Validation request failed: ${error.message || "Please try again."}\n` +
-        "No purchase was made."
-      );
-    } finally {
-      validationInProgress = false;
-      validateButton.disabled = false;
-      updatePurchaseButton();
+      payButton.disabled = loading || purchasing || !item;
     }
-  });
-  purchaseButton.addEventListener("click", async () => {
-    const number = smartcard.value.trim();
-    const selected = packageSelect.selectedOptions[0];
-    if (!hasMatchingValidation()) {
-      resetValidation(
-        "Please validate this provider and decoder number again."
-      );
-      return;
+    function showLoading() {
+      plans.replaceChildren();
+      const state = document.createElement("div");
+      state.className = "empty-state";
+      state.textContent = "Checking supplier packages…";
+      plans.appendChild(state);
+      summaryProvider.textContent = providerName(service.value);
+      summaryPackage.textContent = "Loading packages…";
+      summaryPrice.textContent = "—";
+      payButton.disabled = true;
     }
-    if (!packageSelect.value || !selected) {
-      result.textContent = "Choose a package first.";
-      updatePurchaseButton();
-      return;
+    function showPackages(packages) {
+      plans.replaceChildren();
+      availablePackages = packages.filter(function (item) {
+        return item &&
+          typeof item.code === "string" &&
+          item.code.trim() !== "" &&
+          typeof item.description === "string" &&
+          item.description.trim() !== "" &&
+          item.price !== null &&
+          item.price !== undefined &&
+          item.price !== "" &&
+          Number.isFinite(Number(item.price)) &&
+          Number(item.price) >= 1;
+      });
+      if (!availablePackages.length) {
+        const state = document.createElement("div");
+        state.className = "empty-state";
+        state.textContent =
+          "No usable packages were returned for this provider.";
+        plans.appendChild(state);
+        updateSummary();
+        return;
+      }
+      availablePackages.forEach(function (item, index) {
+        const label = document.createElement("label");
+        label.className = "plan-option";
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "cablePackage";
+        radio.value = item.code;
+        radio.required = true;
+        radio.setAttribute(
+          "aria-label",
+          item.description + ", " + formatPrice(item.price)
+        );
+        const card = document.createElement("span");
+        card.className = "plan-card";
+        const description = document.createElement("span");
+        description.className = "plan-description";
+        description.textContent = item.description;
+        const price = document.createElement("span");
+        price.className = "plan-price";
+        price.textContent = formatPrice(item.price);
+        card.appendChild(description);
+        card.appendChild(price);
+        label.appendChild(radio);
+        label.appendChild(card);
+        plans.appendChild(label);
+        radio.addEventListener("change", updateSummary);
+        if (index === 0) radio.checked = true;
+      });
+      updateSummary();
     }
-    const price = Number(
-      String(selected.dataset.price || "").replace(/,/g, "")
-    );
-    if (
-      !Number.isSafeInteger(price) ||
-      price < 1 ||
-      price > 5000
-    ) {
-      result.textContent =
-        "The selected price must be a whole-naira amount " +
-        "between ₦1 and ₦5,000 for this test.";
-      return;
-    }
-    const confirmed = window.confirm(
-      "SANDBOX TEST ONLY\n\n" +
-      `Provider: ${provider.value.toUpperCase()}\n` +
-      `Package: ${selected.textContent}\n` +
-      `Amount: ₦${price.toLocaleString("en-NG")}\n\n` +
-      "Send this request to Paybeta Sandbox? " +
-      "No PayHub wallet or order will be changed."
-    );
-    if (!confirmed) return;
-    purchaseInProgress = true;
-    updatePurchaseButton();
-    validateButton.disabled = true;
-    loadButton.disabled = true;
-    result.textContent =
-      "Sending purchase test to Paybeta Sandbox. Please wait...";
-    try {
-      const reference =
-        "payhub-cable-sbx-" + crypto.randomUUID();
-      const { data, error } = await db.functions.invoke(
-        "paybeta-cable-purchase-sandbox-check",
-        {
-          body: {
-            service: provider.value,
-            smartCardNumber: number,
-            amount: price,
-            packageCode: packageSelect.value,
-            customerName: validatedCustomerName,
-            reference
-          }
-        }
-      );
+    async function requireSession() {
+      const { data, error } = await client.auth.getSession();
       if (error) throw error;
-      if (!data) {
-        throw new Error(
-          "No response from the sandbox purchase function."
-        );
+      if (!data.session) {
+        throw new Error("Please sign in before using Cable TV.");
       }
-      // Display the actual function response; do not overwrite it
-      // with a generic cleanup message in finally.
-      result.textContent =
-        "PAYBETA SANDBOX PURCHASE RESPONSE\n\n" +
-        `HTTP status: ${data.upstream_status ?? "not provided"}\n` +
-        `Paybeta status: ${data.paybeta_status || "unknown"}\n` +
-        `Message: ${data.message || "No message returned."}\n` +
-        `Reference: ${data.data?.reference || reference}\n` +
-        `Amount: ${data.data?.amount ?? price}\n` +
-        `Charged amount: ${data.data?.chargedAmount ?? "Not returned"}\n` +
-        `Commission: ${data.data?.commission ?? "Not returned"}\n\n` +
-        (
-          data.paybeta_status === "successful" &&
-          data.upstream_status === 200
-            ? "Paybeta reported success in Sandbox only. " +
-              "This does not confirm a live subscription. " +
-              "No PayHub wallet or order was changed."
-            : "The purchase was not confirmed as successful. " +
-              "Keep this response for troubleshooting. " +
-              "No PayHub wallet or order was changed."
-        );
-      status.textContent =
-        "Sandbox request completed. Review the response above.";
-    } catch (error) {
-      result.textContent =
-        `Sandbox purchase request failed: ${error.message || "Please try again."}\n\n` +
-        "Check the Supabase function logs to identify the cause. " +
-        "No PayHub wallet or order was changed.";
-      status.textContent =
-        "The request returned an error. Review the message above.";
-    } finally {
-      purchaseInProgress = false;
-      validateButton.disabled = false;
-      loadButton.disabled = false;
-      // Clear validation state but preserve the purchase response.
-      validatedCustomerName = "";
-      validatedSmartcard = "";
-      validatedProvider = "";
-      purchaseButton.disabled = true;
+      return data.session;
     }
-  });
-</script>
+    async function invokeFunction(name, body) {
+      await requireSession();
+      const { data, error } = await client.functions.invoke(name, {
+        body: body
+      });
+      if (error) {
+        let detail = error.message || "The request failed.";
+        try {
+          if (error.context &&
+              typeof error.context.json === "function") {
+            const payload = await error.context.json();
+            if (payload && payload.error) {
+              detail = payload.error;
+            }
+          }
+        } catch (_) {}
+        throw new Error(detail);
+      }
+      if (!data) {
+        throw new Error("No response was returned by the service.");
+      }
+      return data;
+    }
+    async function loadPackages() {
+      const thisLoad = ++loadVersion;
+      loading = true;
+      availablePackages = [];
+      showLoading();
+      showMessage("Loading " + providerName(service.value) + " packages…");
+      try {
+        const data = await invokeFunction(
+          "paybeta-cable-bouquet-sandbox-check",
+          { service: service.value }
+        );
+        if (thisLoad !== loadVersion) return;
+        if (data.upstream_status !== 200) {
+          throw new Error(
+            data.error ||
+            "Paybeta could not return the package list. Please try again later."
+          );
+        }
+        if (String(data.paybeta_status || "").toLowerCase() !== "successful") {
+          throw new Error(
+            data.message ||
+            "Paybeta did not confirm a successful package-list response."
+          );
+        }
+        if (!Array.isArray(data.packages)) {
+          throw new Error(
+            "The supplier response did not contain a package list."
+          );
+        }
+        showPackages(data.packages);
+        if (availablePackages.length) {
+          showMessage(
+            "Loaded " + availablePackages.length +
+            " supplier packages. Choose one, then test the service."
+          );
+        } else {
+          showMessage(
+            "The supplier responded, but no usable packages were returned."
+          );
+        }
+      } catch (error) {
+        if (thisLoad !== loadVersion) return;
+        console.error("Cable package loading error:", error);
+        availablePackages = [];
+        plans.replaceChildren();
+        const state = document.createElement("div");
+        state.className = "empty-state";
+        state.textContent = "Packages could not be loaded.";
+        plans.appendChild(state);
+        summaryPackage.textContent = "Unavailable";
+        summaryPrice.textContent = "—";
+        showMessage(
+          error.message || "Unable to load packages at this time."
+        );
+      } finally {
+        if (thisLoad === loadVersion) {
+          loading = false;
+          updateSummary();
+        }
+      }
+    }
+    service.addEventListener("change", loadPackages);
+    smartCardNumber.addEventListener("input", function () {
+      smartCardNumber.value = smartCardNumber.value
+        .replace(/\D/g, "")
+        .slice(0, 20);
+    });
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (loading || purchasing) return;
+      const item = selectedPackage();
+      if (!item) {
+        showMessage("Please select a subscription package.");
+        return;
+      }
+      const decoder = smartCardNumber.value.trim();
+      if (!/^[0-9]{5,20}$/.test(decoder)) {
+        showMessage("Enter a decoder number containing 5–20 digits.");
+        smartCardNumber.focus();
+        return;
+      }
+      const amount = Number(item.price);
+      if (!Number.isSafeInteger(amount) || amount < 1 || amount > 5000) {
+        showMessage(
+          "This sandbox purchase test requires a whole-number amount between ₦1 and ₦5,000."
+        );
+        return;
+      }
+      const confirmed = window.confirm(
+        "PAYHUB SANDBOX TEST ONLY\n\n" +
+        "Provider: " + providerName(service.value) + "\n" +
+        "Package: " + item.description + "\n" +
+        "Supplier price: " + formatPrice(amount) + "\n" +
+        "Decoder: " + decoder + "\n\n" +
+        "This is not a live payment. Continue with the test?"
+      );
+      if (!confirmed) return;
+      purchasing = true;
+      payButton.disabled = true;
+      payButton.textContent = "Testing cable service…";
+      try {
+        showMessage("Validating decoder account…");
+        const validation = await invokeFunction(
+          "paybeta-cable-validate-sandbox-check",
+          {
+            service: service.value,
+            smartCardNumber: decoder
+          }
+        );
+        const validationStatus =
+          String(validation.paybeta_status || "").toLowerCase();
+        if (
+          validation.upstream_status !== 200 ||
+          !["successful", "success"].includes(validationStatus)
+        ) {
+          throw new Error(
+            "Decoder validation was not confirmed.\n" +
+            (validation.message || "Check the provider and decoder number.") +
+            "\nNo subscription purchase was attempted."
+          );
+        }
+        const customerName = String(
+          validation.customerName || ""
+        ).trim();
+        if (!customerName) {
+          throw new Error(
+            "The decoder was validated, but Paybeta did not return the customer name required by the purchase test. No purchase was attempted."
+          );
+        }
+        showMessage(
+          "Decoder validation successful.\n" +
+          "Customer: " + customerName +
+          "\nSending sandbox purchase test…"
+        );
+        const reference =
+          "cbl-" + Date.now().toString(36) +
+          "-" + Math.random().toString(36).slice(2, 8);
+        const result = await invokeFunction(
+          "paybeta-cable-purchase-sandbox-check",
+          {
+            service: service.value,
+            smartCardNumber: decoder,
+            amount: amount,
+            packageCode: item.code,
+            customerName: customerName,
+            reference: reference
+          }
+        );
+        const purchaseStatus =
+          String(result.paybeta_status || "").toLowerCase();
+        if (
+          result.upstream_status === 200 &&
+          ["successful", "success"].includes(purchaseStatus)
+        ) {
+          const resultData = result.data || {};
+          showMessage(
+            "Sandbox response: Successful.\n" +
+            "Provider: " + providerName(service.value) + "\n" +
+            "Package: " + item.description + "\n" +
+            "Amount: " + formatPrice(resultData.amount ?? amount) + "\n" +
+            "Reference: " + (resultData.reference || reference) +
+            "\n\nThis confirms the sandbox response only. No live PayHub customer payment or wallet debit occurred."
+          );
+        } else {
+          showMessage(
+            "Sandbox purchase was not confirmed.\n" +
+            (result.message || "Paybeta did not confirm the request.") +
+            "\n\nNo live PayHub customer payment or wallet debit occurred."
+          );
+        }
+      } catch (error) {
+        console.error("Cable sandbox test error:", error);
+        showMessage(
+          error.message ||
+          "The cable service test could not be completed."
+        );
+      } finally {
+        purchasing = false;
+        payButton.textContent = "Test Cable Service";
+        updateSummary();
+      }
+    });
+    // Load the provider's packages automatically on page open.
+    loadPackages();
+  })();
+  </script>
 </body>
 </html>
