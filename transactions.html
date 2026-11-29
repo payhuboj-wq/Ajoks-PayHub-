@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080f1d">
-  <title>Transactions | Ajoks PayHub</title>
+  <title>Transaction History | Ajoks PayHub</title>
 
   <style>
     * { box-sizing: border-box; }
@@ -18,17 +18,23 @@
       font-family: Arial, sans-serif;
     }
 
+    a {
+      color: #d4c0ff;
+      text-decoration: none;
+    }
+
     .page {
       max-width: 700px;
       margin: auto;
       padding: 24px 17px;
     }
 
-    a { color: #d4c0ff; text-decoration: none; }
-
     h1 { margin-top: 28px; }
 
-    .subtitle { color: #94a5bd; line-height: 1.6; }
+    .subtitle {
+      color: #a5b0c4;
+      line-height: 1.6;
+    }
 
     .summary {
       background: linear-gradient(135deg, #55358b, #241731);
@@ -38,14 +44,21 @@
       margin: 25px 0;
     }
 
-    .summary p { color: #e1d5f6; margin: 0 0 12px; }
-    .summary h2 { margin: 0; font-size: 32px; }
+    .summary p {
+      color: #e1d5f6;
+      margin: 0 0 12px;
+    }
+
+    .summary h2 {
+      margin: 0;
+      font-size: 32px;
+    }
 
     .panel {
       background: #0e192a;
       border: 1px solid #342b42;
       border-radius: 20px;
-      padding: 20px;
+      padding: 18px;
     }
 
     .filters {
@@ -59,27 +72,83 @@
       width: 100%;
       padding: 12px;
       border-radius: 9px;
-      border: 1px solid #342b42;
+      border: 1px solid #494057;
       background: #080f1d;
       color: white;
       font-size: 14px;
     }
 
-    .empty { text-align: center; padding: 35px 10px; }
-    .empty-icon { font-size: 42px; }
-    .empty h2 { font-size: 20px; }
-    .empty p { color: #94a5bd; line-height: 1.6; }
+    .message {
+      text-align: center;
+      padding: 30px 10px;
+      color: #a5b0c4;
+      line-height: 1.6;
+    }
+
+    .message h2 {
+      color: #f3f6fc;
+      font-size: 20px;
+    }
 
     .button {
-      display: block;
+      display: inline-block;
       text-align: center;
-      padding: 14px;
-      margin-top: 20px;
+      padding: 13px 18px;
+      margin-top: 12px;
       background: #7551a6;
       border-radius: 12px;
       color: white;
       font-weight: bold;
     }
+
+    .transaction {
+      border: 1px solid #342b42;
+      border-radius: 13px;
+      padding: 15px;
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .transaction:last-child { margin-bottom: 0; }
+
+    .transaction-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .transaction-title {
+      font-weight: bold;
+      text-transform: capitalize;
+    }
+
+    .amount {
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .details {
+      color: #a5b0c4;
+      font-size: 12px;
+      line-height: 1.7;
+      margin-top: 10px;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      background: #292536;
+      color: #d4c0ff;
+      text-transform: capitalize;
+    }
+
+    .status.successful { color: #9ee6b2; }
+    .status.failed { color: #ffaaaa; }
+    .status.pending { color: #f5d58a; }
 
     .bottom-nav {
       position: fixed;
@@ -89,7 +158,6 @@
       z-index: 20;
       display: flex;
       justify-content: space-around;
-      align-items: center;
       background: #111016;
       border-top: 1px solid #342b42;
       padding: 10px 4px;
@@ -113,8 +181,9 @@
 
     .nav-item.active { color: #d4c0ff; }
 
-    @media (max-width: 360px) {
+    @media (max-width: 380px) {
       .filters { flex-direction: column; }
+      .transaction-top { flex-wrap: wrap; }
     }
   </style>
 </head>
@@ -125,36 +194,35 @@
 
     <h1>Transaction History</h1>
     <p class="subtitle">
-      Review your wallet deposits, purchases and other transactions.
+      View your saved deposits, purchases, refunds and their statuses.
     </p>
 
     <section class="summary">
-      <p>Total transactions displayed</p>
+      <p>Transactions displayed</p>
       <h2 id="count">0</h2>
     </section>
 
     <section class="panel">
       <div class="filters">
-        <select id="typeFilter" aria-label="Filter by transaction type">
+        <select id="typeFilter" aria-label="Filter transaction type">
           <option value="all">All transactions</option>
           <option value="deposit">Deposits</option>
           <option value="purchase">Purchases</option>
+          <option value="refund">Refunds</option>
         </select>
 
-        <input id="search" type="search"
-          placeholder="Search reference..."
-          aria-label="Search transaction reference">
+        <input
+          id="search"
+          type="search"
+          placeholder="Search reference or description..."
+          aria-label="Search transactions">
       </div>
 
-      <div class="empty">
-        <div class="empty-icon">◷</div>
-        <h2 id="emptyTitle">No Transactions Yet</h2>
-        <p id="emptyText">
-          Your transaction history will appear here when transactions
-          are connected to your account.
-        </p>
-        <a class="button" href="fund-wallet.html">Fund My Wallet</a>
+      <div id="message" class="message" role="status">
+        Loading your transactions...
       </div>
+
+      <div id="transactionList" hidden></div>
     </section>
   </main>
 
@@ -173,44 +241,215 @@
     </a>
   </nav>
 
-  <script>
-    // Real transaction records must be loaded securely from the backend.
-    const transactions = [];
+  <script type="module">
+    import { createClient }
+      from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL =
+      "https://rsrpxgmpcypyybzdidbj.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_5RNJKNpdSEVibrtyrTwK0A_k3Zfid3O";
+
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const countElement = document.getElementById("count");
+    const messageElement = document.getElementById("message");
+    const listElement = document.getElementById("transactionList");
+    const typeFilter = document.getElementById("typeFilter");
+    const searchInput = document.getElementById("search");
+
+    let transactions = [];
+
+    function showMessage(title, description, showFundButton = false) {
+      messageElement.replaceChildren();
+
+      const heading = document.createElement("h2");
+      heading.textContent = title;
+
+      const paragraph = document.createElement("p");
+      paragraph.textContent = description;
+
+      messageElement.append(heading, paragraph);
+
+      if (showFundButton) {
+        const link = document.createElement("a");
+        link.className = "button";
+        link.href = "fund-wallet.html";
+        link.textContent = "Fund My Wallet";
+        messageElement.append(link);
+      }
+
+      messageElement.hidden = false;
+      listElement.hidden = true;
+    }
+
+    function formatAmount(amount) {
+      return new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+        minimumFractionDigits: 2
+      }).format(Number(amount) || 0);
+    }
+
+    function formatDate(value) {
+      if (!value) return "Date unavailable";
+
+      const date = new Date(value);
+
+      if (Number.isNaN(date.getTime())) {
+        return "Date unavailable";
+      }
+
+      return date.toLocaleString("en-NG", {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+    }
+
+    function createDetail(label, value) {
+      const line = document.createElement("div");
+      line.textContent = label + ": " + value;
+      return line;
+    }
 
     function renderTransactions() {
-      const type = document.getElementById("typeFilter").value;
-      const search = document.getElementById("search")
-        .value.trim().toLowerCase();
+      const selectedType = typeFilter.value;
+      const searchTerm = searchInput.value.trim().toLowerCase();
 
       const filtered = transactions.filter(transaction => {
         const matchesType =
-          type === "all" || transaction.type === type;
+          selectedType === "all" ||
+          transaction.type === selectedType;
 
-        const matchesSearch =
-          (transaction.reference || "")
-            .toLowerCase().includes(search);
+        const searchableText = [
+          transaction.reference || "",
+          transaction.description || "",
+          transaction.type || "",
+          transaction.status || ""
+        ].join(" ").toLowerCase();
 
-        return matchesType && matchesSearch;
+        return matchesType && searchableText.includes(searchTerm);
       });
 
-      document.getElementById("count").textContent = filtered.length;
+      countElement.textContent = String(filtered.length);
+      listElement.replaceChildren();
 
-      document.getElementById("emptyTitle").textContent =
-        filtered.length ? "Transactions Found" : "No Transactions Yet";
+      if (filtered.length === 0) {
+        showMessage(
+          transactions.length === 0
+            ? "No Transactions Yet"
+            : "No Matching Transactions",
+          transactions.length === 0
+            ? "No transaction records have been saved for this account yet. This page does not create transactions by itself."
+            : "Try another transaction type or search term.",
+          transactions.length === 0
+        );
+        return;
+      }
 
-      document.getElementById("emptyText").textContent =
-        filtered.length
-          ? "Your matching transactions are listed here."
-          : "No matching records are available. Transaction history will appear when your account is connected to the backend.";
+      messageElement.hidden = true;
+      listElement.hidden = false;
+
+      filtered.forEach(transaction => {
+        const card = document.createElement("article");
+        card.className = "transaction";
+
+        const top = document.createElement("div");
+        top.className = "transaction-top";
+
+        const title = document.createElement("div");
+        title.className = "transaction-title";
+        title.textContent = transaction.type || "Transaction";
+
+        const amount = document.createElement("div");
+        amount.className = "amount";
+        amount.textContent = formatAmount(transaction.amount);
+
+        top.append(title, amount);
+
+        const status = document.createElement("span");
+        status.className = "status " +
+          (["successful", "pending", "failed"].includes(transaction.status)
+            ? transaction.status
+            : "");
+        status.textContent = transaction.status || "Unknown";
+
+        const details = document.createElement("div");
+        details.className = "details";
+        details.append(
+          createDetail("Date", formatDate(transaction.created_at))
+        );
+
+        if (transaction.description) {
+          details.append(
+            createDetail("Description", transaction.description)
+          );
+        }
+
+        if (transaction.reference) {
+          details.append(
+            createDetail("Reference", transaction.reference)
+          );
+        }
+
+        card.append(top, status, details);
+        listElement.append(card);
+      });
     }
 
-    document.getElementById("typeFilter")
-      .addEventListener("change", renderTransactions);
+    async function loadTransactions() {
+      showMessage(
+        "Loading Transactions",
+        "Checking your saved transaction history..."
+      );
 
-    document.getElementById("search")
-      .addEventListener("input", renderTransactions);
+      try {
+        const { data: userData, error: userError } =
+          await supabase.auth.getUser();
 
-    renderTransactions();
+        if (userError) throw userError;
+
+        const user = userData.user;
+
+        if (!user) {
+          showMessage(
+            "Sign In Required",
+            "Please sign in to view your transaction history."
+          );
+          return;
+        }
+
+        const { data, error } = await supabase
+          .from("transactions")
+          .select(
+            "id, user_id, type, amount, status, reference, description, created_at"
+          )
+          .eq("user_id", user.id)
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        transactions = data || [];
+        renderTransactions();
+
+      } catch (error) {
+        console.error("Transaction history error:", error);
+
+        showMessage(
+          "Could Not Load Transactions",
+          "Please check your connection and sign-in. If this continues, the transactions table permissions or database connection may need checking."
+        );
+      }
+    }
+
+    typeFilter.addEventListener("change", renderTransactions);
+    searchInput.addEventListener("input", renderTransactions);
+
+    loadTransactions();
   </script>
 </body>
 </html>
