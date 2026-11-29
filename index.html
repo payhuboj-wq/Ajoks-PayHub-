@@ -4,202 +4,622 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100b20">
-  <title>Ajoks PayHub | Digital Payments</title>
-  <meta name="description" content="Ajoks PayHub — manage your wallet, payments and digital services in one place.">
+  <meta name="theme-color" content="#0b0912">
+  <meta name="description" content="Welcome to Ajoks PayHub, your digital services partner for data, airtime, cable TV, electricity, broadband and entertainment subscriptions.">
+  <title>Welcome to Ajoks PayHub</title>
+
   <style>
     :root {
-      --bg: #100b20;
-      --panel: #1b1430;
-      --purple: #a78bfa;
-      --silver: #d8d5e4;
-      --muted: #aaa3bf;
+      --bg: #0b0912;
+      --panel: #171321;
+      --purple: #7546d8;
+      --silver: #d5d0df;
+      --muted: #aaa2bb;
+      --border: #342a46;
+      --white: #ffffff;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Arial, sans-serif;
-      color: #fff;
-      background: radial-gradient(ellipse at top, #35205d 0%, var(--bg) 58%);
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
     }
 
     header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 9, 18, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      min-height: 82px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 22px 7%;
-      border-bottom: 1px solid #ffffff16;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 0;
     }
 
     .brand {
-      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 0.4px;
     }
 
-    .brand span { color: var(--purple); }
+    .brand-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #9364ff, #5223a7);
+      font-size: 25px;
+    }
 
-    a { color: inherit; text-decoration: none; }
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+    }
 
-    .nav {
+    .nav-buttons {
       display: flex;
-      gap: 18px;
+      gap: 9px;
       align-items: center;
     }
 
-    .nav a { color: var(--silver); font-size: 14px; }
-
-    main {
-      width: min(1100px, 90%);
-      margin: auto;
-      padding: 75px 0 45px;
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 11px 18px;
+      border: 1px solid #665181;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.2s;
+      cursor: pointer;
     }
 
-    .hero { max-width: 720px; }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
 
-    .tag {
-      color: var(--purple);
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 3px;
+    .btn-primary {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: white;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+    }
+
+    .hero {
+      padding: 76px 0 65px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at top, #30204f 0%, transparent 63%);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: #d1bbff;
+      border: 1px solid #59427f;
+      background: #1d1530;
+      border-radius: 50px;
+      padding: 6px 13px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 23px;
     }
 
     h1 {
-      font-size: clamp(38px, 8vw, 68px);
-      line-height: 1.08;
-      margin: 20px 0;
+      max-width: 800px;
+      margin: 0 auto 18px;
+      font-size: clamp(34px, 7vw, 62px);
+      line-height: 1.12;
+      letter-spacing: -1.5px;
     }
 
-    h1 span { color: var(--purple); }
-
-    p {
-      color: var(--muted);
-      line-height: 1.8;
+    .gradient-text {
+      background: linear-gradient(90deg, #bba0ff, #e0dbe9, #8d68e6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .actions {
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 27px;
+      color: var(--silver);
+      font-size: 16px;
+    }
+
+    .hero-actions {
       display: flex;
-      gap: 12px;
+      justify-content: center;
       flex-wrap: wrap;
-      margin: 28px 0 45px;
+      gap: 12px;
     }
 
-    .btn {
-      display: inline-block;
-      padding: 14px 22px;
-      border-radius: 10px;
-      font-weight: bold;
+    .section {
+      padding: 58px 0;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin: 0 auto 30px;
       text-align: center;
     }
 
-    .primary {
-      color: #150d28;
-      background: var(--purple);
+    h2 {
+      font-size: clamp(25px, 4vw, 36px);
+      line-height: 1.25;
+      margin-bottom: 13px;
     }
 
-    .secondary {
-      border: 1px solid #a78bfa70;
-      background: #ffffff08;
+    .section-heading p,
+    .about-copy {
+      color: var(--muted);
+    }
+
+    .about-panel {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: linear-gradient(135deg, #191425, #100d18);
+    }
+
+    .about-panel p {
+      color: var(--silver);
+      margin-top: 13px;
     }
 
     .services {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin-top: 28px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 17px;
     }
 
-    .service {
+    .service-card {
       padding: 23px;
-      border: 1px solid #a78bfa30;
+      min-height: 210px;
       border-radius: 16px;
-      background: #1b1430d9;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      transition: transform 0.2s, border-color 0.2s;
     }
 
-    .service .symbol {
-      font-size: 26px;
-      margin-bottom: 14px;
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: #8061b5;
     }
 
-    .service h2 { font-size: 18px; }
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: #2a1d40;
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .service-card h3 {
+      font-size: 17px;
+      margin-bottom: 9px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 20px;
+      background: var(--panel);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .feature-icon {
+      font-size: 23px;
+    }
+
+    .feature h3 {
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 45px 24px;
+      border: 1px solid #4b376c;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #241735, #12101a);
+    }
+
+    .cta p {
+      max-width: 650px;
+      margin: 0 auto 23px;
+      color: var(--silver);
+    }
 
     footer {
-      padding: 25px;
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+      padding: 27px 0;
       text-align: center;
       color: var(--muted);
-      border-top: 1px solid #ffffff16;
       font-size: 13px;
     }
 
-    @media (max-width: 480px) {
-      header { padding: 18px 5%; }
-      .brand { font-size: 18px; }
-      .nav { gap: 10px; }
-      .nav a { font-size: 12px; }
-      main { padding-top: 52px; }
+    footer p + p {
+      margin-top: 5px;
+    }
+
+    @media (max-width: 760px) {
+      .services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 55px 0 45px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .nav {
+        align-items: center;
+        gap: 8px;
+      }
+
+      .brand {
+        font-size: 15px;
+        gap: 7px;
+      }
+
+      .brand-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 21px;
+      }
+
+      .brand small {
+        font-size: 8px;
+        letter-spacing: 0.8px;
+      }
+
+      .nav-buttons {
+        gap: 6px;
+      }
+
+      .btn {
+        padding: 10px 11px;
+        font-size: 12px;
+      }
+
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      .about-panel {
+        padding: 21px;
+      }
     }
   </style>
 </head>
+
 <body>
+
+  <!-- TOP NAVIGATION: SIGN UP AND LOG IN -->
   <header>
-    <a class="brand" href="index.html">AJOKS <span>PAYHUB</span></a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="login.html">Log in</a>
-      <a href="signup.html">Sign up</a>
-    </nav>
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Ajoks PayHub home">
+        <span class="brand-icon">ϟ</span>
+        <span>
+          AJOKS PAYHUB
+          <small>DIGITAL SERVICES PARTNER</small>
+        </span>
+      </a>
+
+      <nav class="nav-buttons" aria-label="Account navigation">
+        <!-- Change these filenames if your existing pages use different names -->
+        <a class="btn btn-primary" href="signup.html">Sign Up</a>
+        <a class="btn btn-outline" href="login.html">Log In</a>
+      </nav>
+    </div>
   </header>
 
   <main>
+    <!-- WELCOME SECTION -->
     <section class="hero">
-      <div class="tag">YOUR DIGITAL PAYMENT PARTNER</div>
-      <h1>Payments made <span>simpler.</span></h1>
-      <p>
-        Welcome to Ajoks PayHub. Access your account, manage your wallet
-        and explore digital services from one convenient dashboard.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href="signup.html">Get Started</a>
-        <a class="btn secondary" href="login.html">Access Your Account</a>
+      <div class="container">
+        <span class="eyebrow">WELCOME TO AJOKS PAYHUB</span>
+
+        <h1>
+          Your Digital World,<br>
+          <span class="gradient-text">Connected in One Place.</span>
+        </h1>
+
+        <p>
+          Discover a convenient way to access supported digital services.
+          From mobile connectivity to eligible bill payments and entertainment
+          subscriptions, Ajoks PayHub is designed to make everyday digital
+          transactions simpler.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="signup.html">
+            Create Your Account →
+          </a>
+          <a class="btn btn-outline" href="#about">
+            Discover Ajoks PayHub
+          </a>
+        </div>
       </div>
     </section>
 
-    <section aria-labelledby="services-title">
-      <h2 id="services-title">Explore Our Services</h2>
-      <p>Sign in to access available services.</p>
+    <!-- ABOUT THE WEBSITE -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <h2>About <span class="gradient-text">Ajoks PayHub</span></h2>
+          <p>
+            One platform. Multiple digital service categories.
+            A straightforward experience built around convenience.
+          </p>
+        </div>
 
-      <div class="services">
-        <article class="service">
-          <div class="symbol">▣</div>
-          <h2>Wallet Funding</h2>
-          <p>Manage your wallet and view your balance after verified transactions.</p>
-        </article>
+        <div class="about-panel">
+          <h3>Making Digital Services More Convenient</h3>
 
-        <article class="service">
-          <div class="symbol">↗</div>
-          <h2>Payments</h2>
-          <p>Keep track of your payment records and their status.</p>
-        </article>
+          <p>
+            Ajoks PayHub is an online digital services platform created to
+            bring useful everyday services together in one accessible place.
+            Our goal is to help customers explore supported mobile top-ups,
+            utility payments, television subscriptions and other digital
+            services without navigating multiple unrelated platforms.
+          </p>
 
-        <article class="service">
-          <div class="symbol">◷</div>
-          <h2>Transaction History</h2>
-          <p>Review your transactions and payment activity.</p>
-        </article>
+          <p>
+            We aim to provide a simple experience from account registration
+            to selecting a service and reviewing transaction information.
+            Customers can create an account, sign in and access the features
+            available through their dashboard.
+          </p>
+
+          <p>
+            We are also working towards expanding the range of available
+            services, including broadband and entertainment subscriptions,
+            as suitable service providers and integrations become available.
+          </p>
+
+          <p>
+            Our focus is convenience, clear service information and a
+            user-friendly experience. Service availability, package options
+            and transaction processing depend on the providers connected
+            to the platform.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL SIX SERVICE CATEGORIES -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Explore Our <span class="gradient-text">Services</span></h2>
+          <p>
+            Explore our digital service categories and check the options
+            currently available on the platform.
+          </p>
+        </div>
+
+        <div class="services">
+          <article class="service-card">
+            <div class="service-icon">📶</div>
+            <h3>Mobile Data</h3>
+            <p>
+              Explore available data bundles for supported mobile networks
+              and choose a package that meets your connectivity needs.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📱</div>
+            <h3>Airtime Top-Up</h3>
+            <p>
+              Access supported airtime top-ups through a straightforward
+              service selection experience.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📺</div>
+            <h3>Cable TV Subscriptions</h3>
+            <p>
+              Explore eligible television subscription services and
+              available packages from supported providers.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⚡</div>
+            <h3>Electricity Payments</h3>
+            <p>
+              Access supported electricity payment services and follow
+              the required steps for your selected provider.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📡</div>
+            <h3>Broadband & Wi-Fi</h3>
+            <p>
+              Our planned broadband services aim to make supported router
+              and Wi-Fi subscriptions easier to access as integrations
+              become available.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🎬</div>
+            <h3>Entertainment Subscriptions</h3>
+            <p>
+              Explore supported entertainment and streaming subscriptions,
+              including available providers and packages as integrations
+              become available.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER BENEFITS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Designed Around <span class="gradient-text">You</span></h2>
+          <p>
+            A clear and convenient way to explore digital services.
+          </p>
+        </div>
+
+        <div class="features">
+          <div class="feature">
+            <span class="feature-icon">✨</span>
+            <div>
+              <h3>Simple Experience</h3>
+              <p>
+                Explore service categories through a clean, organised
+                interface designed for mobile and desktop screens.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <span class="feature-icon">👤</span>
+            <div>
+              <h3>Your Customer Account</h3>
+              <p>
+                Register or log in to access the customer dashboard
+                and the account features available to you.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <span class="feature-icon">📋</span>
+            <div>
+              <h3>Transaction Information</h3>
+              <p>
+                Review available transaction records and order information
+                through the relevant account features.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <span class="feature-icon">🚀</span>
+            <div>
+              <h3>Growing Service Options</h3>
+              <p>
+                We aim to expand our supported service categories as
+                provider integrations are completed.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CALL TO ACTION -->
+    <section class="section">
+      <div class="container">
+        <div class="cta">
+          <h2>Ready to Get Started?</h2>
+          <p>
+            Join Ajoks PayHub to explore the digital services available
+            on our platform. Already have an account? Sign in to continue.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="signup.html">
+              Sign Up Today
+            </a>
+            <a class="btn btn-outline" href="login.html">
+              Log In to Your Account
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    &copy; <span id="year"></span> Ajoks PayHub. All rights reserved.
+    <div class="container">
+      <p><strong>AJOKS PAYHUB</strong></p>
+      <p>Your Digital Services Partner.</p>
+      <p>© <span id="year"></span> Ajoks PayHub. All rights reserved.</p>
+    </div>
   </footer>
 
   <script>
     document.getElementById("year").textContent =
       new Date().getFullYear();
   </script>
+
 </body>
 </html>
-
